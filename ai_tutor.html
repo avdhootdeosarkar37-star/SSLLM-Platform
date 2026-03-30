@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}AI Mentor{% endblock %}
+
+{% block content %}
+<div class="app">
+    <aside class="sidebar">
+        <div class="logo">
+            <h2><span class="highlight">S</span>SLLM</h2>
+            <p>Smart Learning Module</p>
+        </div>
+        <nav class="nav">
+            <a href="{{ url_for('dashboard') }}" class="nav-item {% if request.endpoint == 'dashboard' %}active{% endif %}">📊 My Progress</a>
+            <a href="{{ url_for('guidance') }}" class="nav-item {% if request.endpoint == 'guidance' %}active{% endif %}">📚 Semester Guidance</a>
+            <a href="{{ url_for('timetable') }}" class="nav-item {% if request.endpoint == 'timetable' %}active{% endif %}">📅 Time Table</a>
+            <a href="{{ url_for('competitions') }}" class="nav-item {% if request.endpoint == 'competitions' %}active{% endif %}">🏆 Competitions</a>
+            <a href="{{ url_for('internships') }}" class="nav-item {% if request.endpoint == 'internships' %}active{% endif %}">💼 Internships & Market</a>
+            <a href="{{ url_for('aptitude') }}" class="nav-item {% if request.endpoint == 'aptitude' %}active{% endif %}">🧠 Aptitude Training</a>
+            <a href="{{ url_for('backlogs') }}" class="nav-item {% if request.endpoint == 'backlogs' %}active{% endif %}">📚 Backlog Support</a>
+            <a href="{{ url_for('sports') }}" class="nav-item {% if request.endpoint == 'sports' %}active{% endif %}">🏅 Sports & Careers</a>
+            <a href="{{ url_for('resources') }}" class="nav-item {% if request.endpoint == 'resources' %}active{% endif %}">📖 Resources</a>
+            <a href="{{ url_for('ai_tutor') }}" class="nav-item {% if request.endpoint == 'ai_tutor' %}active{% endif %}">🤖 AI Mentor</a>
+            {% if session.get('role') == 'admin' %}
+            <a href="{{ url_for('admin') }}" class="nav-item {% if request.endpoint == 'admin' %}active{% endif %}">⚙️ Admin</a>
+            {% endif %}
+        </nav>
+        <div class="user-section">
+            <div class="user-info">
+                <div class="avatar">{{ session.username[0].upper() }}</div>
+                <span>{{ session.username }}</span>
+            </div>
+            <div class="user-details">Year {{ session.year }} | Sem {{ session.semester }}</div>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Log Out</a>
+        </div>
+    </aside>
+    
+    <main class="main">
+        <div class="page-header">
+            <h1>🤖 Your AI Mentor</h1>
+            <p>Ask me anything about your engineering journey, career guidance, or academic doubts</p>
+        </div>
+        
+        <div id="n8n-chat-container" style="width: 100%; height: 70vh; border-radius: 10px; overflow: hidden; margin-top: 20px; border: 1px solid rgba(255, 255, 255, 0.1);"></div>
+    </main>
+</div>
+
+<!-- n8n AI Agent Chat Widget -->
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+<script type="module">
+    import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+    createChat({
+        webhookUrl: 'http://localhost:5678/webhook/40ed9976-1715-49d1-871b-a847a2a56955/chat',
+        target: '#n8n-chat-container',
+        mode: 'fullscreen',
+        showWelcomeScreen: false,
+        initialMessages: [
+            'Hello! 👋 I am your AI Mentor.',
+            'I can help you with your studies, projects, and placement preparation. How can I assist you today?'
+        ]
+    });
+</script>
+{% endblock %}

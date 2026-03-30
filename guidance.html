@@ -1,0 +1,457 @@
+{% extends "base.html" %}
+
+{% block title %}Semester Guidance{% endblock %}
+
+{% block content %}
+<style>
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 280px;
+    background: #111115;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 28px 20px;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.logo h2 {
+    font-size: 28px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #8b5cf6, #c084fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.highlight {
+    color: #8b5cf6;
+}
+
+.logo p {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-top: 4px;
+}
+
+.nav {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    color: #9ca3af;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.nav-item:hover, .nav-item.active {
+    background: rgba(139, 92, 246, 0.15);
+    color: #ffffff;
+}
+
+.nav-item.active {
+    background: #8b5cf6;
+    color: white;
+}
+
+.user-section {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    background: #8b5cf6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.user-details {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-bottom: 16px;
+}
+
+.logout-btn {
+    color: #ef4444;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.main {
+    flex: 1;
+    margin-left: 280px;
+    padding: 32px 40px;
+}
+
+.page-header {
+    margin-bottom: 32px;
+}
+
+.page-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: #9ca3af;
+}
+
+.semester-container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.semester-card {
+    background: rgba(25, 25, 35, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.semester-header {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(139, 92, 246, 0.05));
+    padding: 20px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.semester-header h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.semester-header p {
+    color: #9ca3af;
+}
+
+.semester-content {
+    padding: 24px;
+}
+
+.subject-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.subject-item {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 16px;
+    border-radius: 16px;
+    border-left: 3px solid #8b5cf6;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.subject-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.checkbox-item input {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.task-list {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 16px 20px;
+    border-radius: 16px;
+    margin: 16px 0;
+}
+
+.task-list h4 {
+    margin-bottom: 12px;
+    color: #8b5cf6;
+}
+
+.goal-box {
+    background: rgba(16, 185, 129, 0.1);
+    padding: 16px;
+    border-radius: 16px;
+    text-align: center;
+    margin-top: 16px;
+}
+</style>
+
+<div class="app">
+    <aside class="sidebar">
+        <div class="logo">
+            <h2><span class="highlight">S</span>SLLM</h2>
+            <p>Smart Learning Module</p>
+        </div>
+        <nav class="nav">
+            <a href="{{ url_for('dashboard') }}" class="nav-item {% if request.endpoint == 'dashboard' %}active{% endif %}">📊 My Progress</a>
+            <a href="{{ url_for('guidance') }}" class="nav-item {% if request.endpoint == 'guidance' %}active{% endif %}">📚 Semester Guidance</a>
+            <a href="{{ url_for('timetable') }}" class="nav-item {% if request.endpoint == 'timetable' %}active{% endif %}">📅 Time Table</a>
+            <a href="{{ url_for('competitions') }}" class="nav-item {% if request.endpoint == 'competitions' %}active{% endif %}">🏆 Competitions</a>
+            <a href="{{ url_for('internships') }}" class="nav-item {% if request.endpoint == 'internships' %}active{% endif %}">💼 Internships & Market</a>
+            <a href="{{ url_for('aptitude') }}" class="nav-item {% if request.endpoint == 'aptitude' %}active{% endif %}">🧠 Aptitude Training</a>
+            <a href="{{ url_for('backlogs') }}" class="nav-item {% if request.endpoint == 'backlogs' %}active{% endif %}">📚 Backlog Support</a>
+            <a href="{{ url_for('sports') }}" class="nav-item {% if request.endpoint == 'sports' %}active{% endif %}">🏅 Sports & Careers</a>
+            <a href="{{ url_for('resources') }}" class="nav-item {% if request.endpoint == 'resources' %}active{% endif %}">📖 Resources</a>
+            <a href="{{ url_for('ai_tutor') }}" class="nav-item {% if request.endpoint == 'ai_tutor' %}active{% endif %}">🤖 AI Mentor</a>
+            {% if session.get('role') == 'admin' %}
+            <a href="{{ url_for('admin') }}" class="nav-item {% if request.endpoint == 'admin' %}active{% endif %}">⚙️ Admin</a>
+            {% endif %}
+        </nav>
+        <div class="user-section">
+            <div class="user-info">
+                <div class="avatar">{{ session.get('username', 'U')[0].upper() }}</div>
+                <span>{{ session.get('username', 'User') }}</span>
+            </div>
+            <div class="user-details">
+                Year {{ session.get('year', 1) }} | Sem {{ session.get('semester', 1) }} | {{ session.get('department', 'IT') }}
+            </div>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Log Out</a>
+        </div>
+    </aside>
+    
+    <main class="main">
+        <div class="page-header">
+            <h1>📚 Complete Semester-wise Guidance</h1>
+            <p>Your roadmap to engineering success - follow this plan semester by semester</p>
+        </div>
+        <div id="semester-container"></div>
+    </main>
+</div>
+
+<script>
+const semesterTasks = {
+    1: {
+        name: "Semester 1 - Foundation",
+        subjects: [
+            { name: "Programming Fundamentals (C/C++)", tasks: "Master loops, arrays, functions, pointers", resources: "CodeWithHarry, Apna College" },
+            { name: "Mathematics I", tasks: "Calculus, matrices, algebra", resources: "3Blue1Brown, NCERT" },
+            { name: "Basic Electronics", tasks: "Circuit basics, digital logic", resources: "NPTEL" },
+            { name: "Communication Skills", tasks: "Daily English practice, vocabulary", resources: "Newspapers, podcasts" }
+        ],
+        extraTasks: [
+            "Learn typing - minimum 40 WPM",
+            "Create HackerRank/CodeChef account",
+            "Solve 2 coding problems daily",
+            "Join 1-2 college clubs",
+            "Learn Git basics and create GitHub account"
+        ],
+        codingTarget: 50
+    },
+    2: {
+        name: "Semester 2 - Data Structures",
+        subjects: [
+            { name: "Data Structures", tasks: "Arrays, Linked Lists, Stacks, Queues, Trees", resources: "GeeksforGeeks" },
+            { name: "Object Oriented Programming", tasks: "Classes, Inheritance, Polymorphism", resources: "Java/C++ tutorials" },
+            { name: "Discrete Mathematics", tasks: "Logic, sets, relations, graph theory", resources: "MIT OpenCourseWare" },
+            { name: "Digital Logic Design", tasks: "Gates, flip-flops, circuits", resources: "NPTEL" }
+        ],
+        extraTasks: [
+            "Complete 50+ coding problems on HackerRank",
+            "Build first mini project (calculator, to-do app)",
+            "Start learning HTML/CSS basics",
+            "Create LinkedIn profile"
+        ],
+        codingTarget: 150
+    },
+    3: {
+        name: "Semester 3 - Advanced DSA",
+        subjects: [
+            { name: "Advanced Data Structures", tasks: "Trees, Graphs, Hash Tables, Heaps", resources: "LeetCode" },
+            { name: "Database Management Systems", tasks: "SQL queries, Normalization, Joins", resources: "MySQL" },
+            { name: "Computer Networks", tasks: "OSI Model, TCP/IP, DNS", resources: "Computer Networking - Kurose" },
+            { name: "Web Development", tasks: "HTML, CSS, JavaScript, React basics", resources: "freeCodeCamp" }
+        ],
+        extraTasks: [
+            "Complete 150+ LeetCode problems",
+            "Build 2-3 web projects",
+            "Learn React.js framework",
+            "Start competitive programming"
+        ],
+        codingTarget: 300
+    },
+    4: {
+        name: "Semester 4 - Core & Specialization",
+        subjects: [
+            { name: "Operating Systems", tasks: "Processes, Threads, Memory Management", resources: "OSTEP" },
+            { name: "Object Oriented Design", tasks: "Design Patterns, SOLID principles", resources: "Head First Design Patterns" },
+            { name: "Choose Specialization", tasks: "Web Dev / AI/ML / App Dev / Cloud", resources: "Online courses" },
+            { name: "Major Project", tasks: "Full-stack application", resources: "GitHub" }
+        ],
+        extraTasks: [
+            "Complete 300+ coding problems",
+            "Build major full-stack project",
+            "Create professional portfolio",
+            "Contribute to open source"
+        ],
+        codingTarget: 400
+    },
+    5: {
+        name: "Semester 5 - Advanced & Placement",
+        subjects: [
+            { name: "System Design", tasks: "Scalability, Microservices", resources: "Grokking System Design" },
+            { name: "Cloud Computing", tasks: "AWS/Azure basics", resources: "AWS Free Tier" },
+            { name: "Advanced DSA", tasks: "DP, Graph Algorithms", resources: "LeetCode premium" },
+            { name: "Industry Project", tasks: "Real-world application", resources: "Company collaboration" }
+        ],
+        extraTasks: [
+            "Complete 400+ coding problems",
+            "Apply for off-campus internships",
+            "Build strong resume",
+            "Practice mock interviews"
+        ],
+        codingTarget: 450
+    },
+    6: {
+        name: "Semester 6 - Placement Ready",
+        subjects: [
+            { name: "Placement Preparation", tasks: "Aptitude, Technical interviews", resources: "Previous year papers" },
+            { name: "Internship", tasks: "2-3 month industry internship", resources: "Internshala" },
+            { name: "Advanced Projects", tasks: "Quality projects with documentation", resources: "GitHub" },
+            { name: "Soft Skills", tasks: "Communication, Presentation", resources: "Toastmasters" }
+        ],
+        extraTasks: [
+            "Complete 500+ coding problems",
+            "Apply to 50+ companies",
+            "Attend all campus drives",
+            "Network with professionals"
+        ],
+        codingTarget: 500
+    }
+};
+
+let userTasks = {};
+
+async function loadUserTasks() {
+    try {
+        const response = await fetch('/api/get_tasks');
+        const tasks = await response.json();
+        tasks.forEach(task => {
+            userTasks[task.task_id] = task.completed;
+        });
+        renderSemesters();
+    } catch (error) {
+        console.error('Error loading tasks:', error);
+        renderSemesters();
+    }
+}
+
+async function toggleTask(taskId) {
+    try {
+        const response = await fetch(`/api/toggle_task/${taskId}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' }
+        });
+        const data = await response.json();
+        if (data.success) {
+            userTasks[taskId] = !userTasks[taskId];
+            renderSemesters();
+        }
+    } catch (error) {
+        console.error('Error toggling task:', error);
+    }
+}
+
+function renderSemesters() {
+    const container = document.getElementById('semester-container');
+    if (!container) return;
+    
+    const currentSem = {{ session.get('semester', 1) }};
+    
+    container.innerHTML = `
+        <div class="semester-container">
+            ${Object.keys(semesterTasks).map(sem => {
+                const tasks = semesterTasks[sem];
+                const isCurrent = parseInt(sem) === currentSem;
+                return `
+                    <div class="semester-card" style="${isCurrent ? 'border: 2px solid #8b5cf6;' : ''}">
+                        <div class="semester-header">
+                            <h2>${tasks.name} ${isCurrent ? '🔥 (Your Current Semester)' : ''}</h2>
+                            <p>🎯 Coding Target: ${tasks.codingTarget}+ problems</p>
+                        </div>
+                        <div class="semester-content">
+                            <h3>📚 Subjects to Master</h3>
+                            <div class="subject-list">
+                                ${tasks.subjects.map((sub, idx) => {
+                                    const taskId = `sem${sem}_sub${idx}`;
+                                    const isCompleted = userTasks[taskId];
+                                    return `
+                                        <div class="subject-item" onclick="toggleTask('${taskId}')">
+                                            <div class="checkbox-item">
+                                                <input type="checkbox" ${isCompleted ? 'checked' : ''} onclick="event.stopPropagation(); toggleTask('${taskId}')">
+                                                <h4 style="${isCompleted ? 'text-decoration: line-through; color: #10b981;' : ''}">${sub.name}</h4>
+                                            </div>
+                                            <p>📖 ${sub.tasks}</p>
+                                            <p style="font-size: 12px; margin-top: 8px;">🎓 Resources: ${sub.resources}</p>
+                                        </div>
+                                    `;
+                                }).join("")}
+                            </div>
+                            
+                            <div class="task-list">
+                                <h4>✅ Important Tasks for This Semester</h4>
+                                ${tasks.extraTasks.map((task, idx) => {
+                                    const taskId = `sem${sem}_extra${idx}`;
+                                    const isCompleted = userTasks[taskId];
+                                    return `
+                                        <div class="checkbox-item" onclick="toggleTask('${taskId}')">
+                                            <input type="checkbox" ${isCompleted ? 'checked' : ''} onclick="event.stopPropagation(); toggleTask('${taskId}')">
+                                            <span style="${isCompleted ? 'text-decoration: line-through; color: #10b981;' : ''}">${task}</span>
+                                        </div>
+                                    `;
+                                }).join("")}
+                            </div>
+                            
+                            <div class="goal-box">
+                                <h4>🎯 Semester Goal</h4>
+                                <p style="font-size: 28px; font-weight: 700; color: #10b981;">${tasks.codingTarget}+</p>
+                                <p>coding problems to solve</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("")}
+        </div>
+    `;
+}
+
+window.toggleTask = toggleTask;
+loadUserTasks();
+</script>
+{% endblock %}

@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block title %}Internships & Market Awareness{% endblock %}
+
+{% block content %}
+<div class="app">
+    <aside class="sidebar">
+        <div class="logo">
+            <h2><span class="highlight">S</span>SLLM</h2>
+            <p>Smart Learning Module</p>
+        </div>
+        <nav class="nav">
+            <a href="{{ url_for('dashboard') }}" class="nav-item {% if request.endpoint == 'dashboard' %}active{% endif %}">📊 My Progress</a>
+            <a href="{{ url_for('guidance') }}" class="nav-item {% if request.endpoint == 'guidance' %}active{% endif %}">📚 Semester Guidance</a>
+            <a href="{{ url_for('timetable') }}" class="nav-item {% if request.endpoint == 'timetable' %}active{% endif %}">📅 Time Table</a>
+            <a href="{{ url_for('competitions') }}" class="nav-item {% if request.endpoint == 'competitions' %}active{% endif %}">🏆 Competitions</a>
+            <a href="{{ url_for('internships') }}" class="nav-item {% if request.endpoint == 'internships' %}active{% endif %}">💼 Internships & Market</a>
+            <a href="{{ url_for('aptitude') }}" class="nav-item {% if request.endpoint == 'aptitude' %}active{% endif %}">🧠 Aptitude Training</a>
+            <a href="{{ url_for('backlogs') }}" class="nav-item {% if request.endpoint == 'backlogs' %}active{% endif %}">📚 Backlog Support</a>
+            <a href="{{ url_for('sports') }}" class="nav-item {% if request.endpoint == 'sports' %}active{% endif %}">🏅 Sports & Careers</a>
+            <a href="{{ url_for('resources') }}" class="nav-item {% if request.endpoint == 'resources' %}active{% endif %}">📖 Resources</a>
+            <a href="{{ url_for('ai_tutor') }}" class="nav-item {% if request.endpoint == 'ai_tutor' %}active{% endif %}">🤖 AI Mentor</a>
+            {% if session.get('role') == 'admin' %}
+            <a href="{{ url_for('admin') }}" class="nav-item {% if request.endpoint == 'admin' %}active{% endif %}">⚙️ Admin</a>
+            {% endif %}
+        </nav>
+        <div class="user-section">
+            <div class="user-info">
+                <div class="avatar">{{ session.get('username', 'U')[0].upper() }}</div>
+                <span>{{ session.get('username', 'User') }}</span>
+            </div>
+            <div class="user-details">
+                Year {{ session.get('year', 1) }} | Sem {{ session.get('semester', 1) }} | {{ session.get('department', 'IT') }}
+            </div>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Log Out</a>
+        </div>
+    </aside>
+    
+    <main class="main">
+        <div class="page-header">
+            <h1>💼 Internships & Market Opportunity</h1>
+            <p>Understand real-world market requirements and discover internships based on your skills</p>
+        </div>
+        
+        <div class="grid" style="margin-bottom: 24px;">
+            <div class="card" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(16, 185, 129, 0.05)); border-color: rgba(139, 92, 246, 0.3);">
+                <h3>📈 Current Industry Trends</h3>
+                <ul style="color: var(--text-secondary); margin-left: 20px; line-height: 1.8; margin-top: 12px;">
+                    <li><strong>AI & ML:</strong> High demand for integration engineers and prompt engineers.</li>
+                    <li><strong>Web3 & Blockchain:</strong> Decentralized finance (DeFi) systems.</li>
+                    <li><strong>Cybersecurity:</strong> Massive necessity for Cloud Security Architects.</li>
+                    <li><strong>Data Science:</strong> Predictive analytics is driving business globally.</li>
+                </ul>
+            </div>
+            <div class="card" style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(239, 68, 68, 0.05)); border-color: rgba(245, 158, 11, 0.3);">
+                <h3>🎓 Freshers Industry Prep</h3>
+                <p style="color: var(--text-secondary); margin-top: 12px; margin-bottom: 12px;">The industry looks for robust portfolios over standard resumes. To prepare:</p>
+                <ul style="color: var(--text-secondary); margin-left: 20px; line-height: 1.8;">
+                    <li>Build and host at least 2 live projects.</li>
+                    <li>Ensure an active GitHub contribution graph.</li>
+                    <li>Focus on communication and teamwork skills.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 32px;">
+            <h3 style="margin-bottom: 16px;">🔍 Find Internships by Skills</h3>
+            <p style="color: #9ca3af; margin-bottom: 24px;">Enter your technical skills (e.g., HTML, Python, UI/UX). The AI will fetch matching opportunities.</p>
+            
+            <div style="display: flex; gap: 16px; margin-bottom: 24px;">
+                <input type="text" id="skillInput" placeholder="Add a skill..." style="flex: 1; padding: 16px; background: rgba(0, 0, 0, 0.2); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; color: white; outline: none; transition: border 0.2s;">
+                <button class="btn-primary" onclick="addSkill()" style="width: auto;">Add Skill</button>
+                <button class="btn-primary" style="width: auto; background: transparent; border: 1px solid #10b981; color: #10b981;" onclick="fetchRecommendations()">Find Internships</button>
+            </div>
+            
+            <div id="tagsContainer" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
+        </div>
+        
+        <h2 style="margin-bottom: 24px;">Recommended Internships</h2>
+        <div id="internshipsGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px;">
+            <p style="color: #9ca3af;">Add skills and click 'Find Internships' to see opportunities</p>
+        </div>
+    </main>
+</div>
+
+<style>
+#skillInput:focus { border-color: #8b5cf6 !important; }
+.tag { background: rgba(139, 92, 246, 0.2); color: #c084fc; padding: 6px 16px; border-radius: 20px; font-weight: 500; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+.tag-remove { cursor: pointer; font-weight: bold; }
+.tag-remove:hover { color: white; }
+.intern-card { background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 20px; padding: 24px; transition: all 0.3s; position: relative; }
+.intern-card:hover { border-color: #10b981; transform: translateY(-4px); }
+.req-skill { background: rgba(255, 255, 255, 0.05); padding: 4px 10px; border-radius: 8px; font-size: 12px; color: #9ca3af; }
+.req-skill.match { background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); }
+</style>
+
+<script>
+let userSkills = [];
+
+document.getElementById('skillInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') addSkill();
+});
+
+function addSkill() {
+    const input = document.getElementById('skillInput');
+    const skill = input.value.trim().toLowerCase();
+    if (skill && !userSkills.includes(skill)) {
+        userSkills.push(skill);
+        renderTags();
+        input.value = '';
+    }
+}
+
+function removeSkill(skillToRemove) {
+    userSkills = userSkills.filter(s => s !== skillToRemove);
+    renderTags();
+}
+
+function renderTags() {
+    const container = document.getElementById('tagsContainer');
+    container.innerHTML = '';
+    userSkills.forEach(skill => {
+        container.innerHTML += `<div class="tag">${skill} <span class="tag-remove" onclick="removeSkill('${skill}')">×</span></div>`;
+    });
+}
+
+async function fetchRecommendations() {
+    const grid = document.getElementById('internshipsGrid');
+    if (userSkills.length === 0) {
+        grid.innerHTML = '<p style="color: #9ca3af;">Please add at least one skill.</p>';
+        return;
+    }
+    
+    grid.innerHTML = '<p style="color: #8b5cf6;">Finding internships...</p>';
+    
+    try {
+        const queryParams = new URLSearchParams({ skills: userSkills.join(',') });
+        const response = await fetch(`/api/internships?${queryParams}`);
+        const data = await response.json();
+        
+        grid.innerHTML = '';
+        if (data.length === 0) {
+            grid.innerHTML = '<p style="color: #9ca3af;">No exact internship matches found. Try broadening your skills.</p>';
+            return;
+        }
+        
+        data.forEach(intern => {
+            let skillsHtml = '';
+            intern.required_skills.forEach(req => {
+                const matched = userSkills.some(us => req.includes(us) || us.includes(req));
+                skillsHtml += `<span class="req-skill ${matched ? 'match' : ''}">${req}</span>`;
+            });
+            
+            grid.innerHTML += `
+                <div class="intern-card">
+                    <h3 style="margin-bottom: 8px; color: #10b981;">${intern.title}</h3>
+                    <div style="font-weight: 600; margin-bottom: 12px;">🏢 ${intern.company}</div>
+                    <div style="color: #9ca3af; font-size: 14px; margin-bottom: 8px;">📍 ${intern.location} | 💰 ${intern.stipend}</div>
+                    <div style="margin-top: 16px; margin-bottom: 8px; font-size: 12px; color: #9ca3af;">Required Stack:</div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px;">
+                        ${skillsHtml}
+                    </div>
+                    <a href="${intern.url}" class="btn-primary" style="display: block; text-align: center; text-decoration: none;">Apply Now</a>
+                </div>
+            `;
+        });
+    } catch (error) {
+        grid.innerHTML = '<p style="color: #ef4444;">Failed to load data.</p>';
+    }
+}
+</script>
+{% endblock %}

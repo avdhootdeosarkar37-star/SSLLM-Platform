@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Panel{% endblock %}
+
+{% block content %}
+<div class="app">
+    <aside class="sidebar">
+        <div class="logo">
+            <h2><span class="highlight">S</span>SLLM</h2>
+            <p>Smart Learning Module</p>
+        </div>
+        <nav class="nav">
+            <a href="{{ url_for('dashboard') }}" class="nav-item {% if request.endpoint == 'dashboard' %}active{% endif %}">📊 My Progress</a>
+            <a href="{{ url_for('guidance') }}" class="nav-item {% if request.endpoint == 'guidance' %}active{% endif %}">📚 Semester Guidance</a>
+            <a href="{{ url_for('timetable') }}" class="nav-item {% if request.endpoint == 'timetable' %}active{% endif %}">📅 Time Table</a>
+            <a href="{{ url_for('competitions') }}" class="nav-item {% if request.endpoint == 'competitions' %}active{% endif %}">🏆 Competitions</a>
+            <a href="{{ url_for('internships') }}" class="nav-item {% if request.endpoint == 'internships' %}active{% endif %}">💼 Internships & Market</a>
+            <a href="{{ url_for('aptitude') }}" class="nav-item {% if request.endpoint == 'aptitude' %}active{% endif %}">🧠 Aptitude Training</a>
+            <a href="{{ url_for('backlogs') }}" class="nav-item {% if request.endpoint == 'backlogs' %}active{% endif %}">📚 Backlog Support</a>
+            <a href="{{ url_for('sports') }}" class="nav-item {% if request.endpoint == 'sports' %}active{% endif %}">🏅 Sports & Careers</a>
+            <a href="{{ url_for('resources') }}" class="nav-item {% if request.endpoint == 'resources' %}active{% endif %}">📖 Resources</a>
+            <a href="{{ url_for('ai_tutor') }}" class="nav-item {% if request.endpoint == 'ai_tutor' %}active{% endif %}">🤖 AI Mentor</a>
+            {% if session.get('role') == 'admin' %}
+            <a href="{{ url_for('admin') }}" class="nav-item {% if request.endpoint == 'admin' %}active{% endif %}">⚙️ Admin</a>
+            {% endif %}
+        </nav>
+        <div class="user-section">
+            <div class="user-info">
+                <div class="avatar">{{ session.username[0].upper() }}</div>
+                <span>{{ session.username }}</span>
+            </div>
+            <div class="user-details">Admin Panel</div>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Log Out</a>
+        </div>
+    </aside>
+    
+    <main class="main">
+        <div class="page-header">
+            <h1>⚙️ Admin Panel</h1>
+            <p>Monitor student progress and manage the platform</p>
+        </div>
+        
+        <div class="admin-stats">
+            <div class="stat-card">
+                <h3>Total Students</h3>
+                <p id="totalStudents">{{ users|length }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>Average Progress</h3>
+                <p id="avgProgress">Loading...</p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>Student Progress Overview</h3>
+            <p>Monitor all registered students and their semester completion</p>
+            <div class="students-table" id="studentsTable">
+                {% for user in users %}
+                <div class="student-row" data-user-id="{{ user.id }}">
+                    <div class="student-info">
+                        <h4>{{ user.username }}</h4>
+                        <p>Year {{ user.year }} | Sem {{ user.semester }} | {{ user.department }}</p>
+                    </div>
+                    <div class="student-progress">
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" id="progress-{{ user.id }}" style="width: 0%"></div>
+                        </div>
+                        <span class="progress-percent" id="percent-{{ user.id }}">0%</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+    async function loadStudentProgress() {
+        const response = await fetch('/api/all_users');
+        const students = await response.json();
+        
+        let totalProgress = 0;
+        
+        students.forEach(student => {
+            const progressFill = document.getElementById(`progress-${student.id}`);
+            const progressPercent = document.getElementById(`percent-${student.id}`);
+            if (progressFill) {
+                progressFill.style.width = student.completion + '%';
+                progressPercent.innerText = student.completion + '%';
+                totalProgress += student.completion;
+            }
+        });
+        
+        const avgProgress = students.length > 0 ? Math.round(totalProgress / students.length) : 0;
+        document.getElementById('avgProgress').innerText = avgProgress + '%';
+    }
+    
+    loadStudentProgress();
+</script>
+{% endblock %}

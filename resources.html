@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block title %}Learning Resources{% endblock %}
+
+{% block content %}
+<div class="app">
+    <aside class="sidebar">
+        <div class="logo">
+            <h2><span class="highlight">S</span>SLLM</h2>
+            <p>Smart Learning Module</p>
+        </div>
+        <nav class="nav">
+            <a href="{{ url_for('dashboard') }}" class="nav-item {% if request.endpoint == 'dashboard' %}active{% endif %}">📊 My Progress</a>
+            <a href="{{ url_for('guidance') }}" class="nav-item {% if request.endpoint == 'guidance' %}active{% endif %}">📚 Semester Guidance</a>
+            <a href="{{ url_for('timetable') }}" class="nav-item {% if request.endpoint == 'timetable' %}active{% endif %}">📅 Time Table</a>
+            <a href="{{ url_for('competitions') }}" class="nav-item {% if request.endpoint == 'competitions' %}active{% endif %}">🏆 Competitions</a>
+            <a href="{{ url_for('internships') }}" class="nav-item {% if request.endpoint == 'internships' %}active{% endif %}">💼 Internships & Market</a>
+            <a href="{{ url_for('aptitude') }}" class="nav-item {% if request.endpoint == 'aptitude' %}active{% endif %}">🧠 Aptitude Training</a>
+            <a href="{{ url_for('backlogs') }}" class="nav-item {% if request.endpoint == 'backlogs' %}active{% endif %}">📚 Backlog Support</a>
+            <a href="{{ url_for('sports') }}" class="nav-item {% if request.endpoint == 'sports' %}active{% endif %}">🏅 Sports & Careers</a>
+            <a href="{{ url_for('resources') }}" class="nav-item {% if request.endpoint == 'resources' %}active{% endif %}">📖 Resources</a>
+            <a href="{{ url_for('ai_tutor') }}" class="nav-item {% if request.endpoint == 'ai_tutor' %}active{% endif %}">🤖 AI Mentor</a>
+            {% if session.get('role') == 'admin' %}
+            <a href="{{ url_for('admin') }}" class="nav-item {% if request.endpoint == 'admin' %}active{% endif %}">⚙️ Admin</a>
+            {% endif %}
+        </nav>
+        <div class="user-section">
+            <div class="user-info">
+                <div class="avatar">{{ session.username[0].upper() }}</div>
+                <span>{{ session.username }}</span>
+            </div>
+            <div class="user-details">Year {{ session.year }} | Sem {{ session.semester }}</div>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Log Out</a>
+        </div>
+    </aside>
+    
+    <main class="main">
+        <div class="page-header">
+            <h1>📖 Learning Resources</h1>
+            <p>Curated resources to help you succeed in your engineering journey</p>
+        </div>
+        
+        <div class="resources-section">
+            <h2>🎓 Best Free Learning Platforms</h2>
+            <div class="resources-grid">
+                <div class="resource-card" onclick="window.open('https://leetcode.com', '_blank')">
+                    <div class="resource-icon">💻</div>
+                    <h3>LeetCode</h3>
+                    <p>Best platform for DSA practice and interview preparation</p>
+                    <span class="resource-tag">Practice</span>
+                </div>
+                
+                <div class="resource-card" onclick="window.open('https://youtube.com/codewithharry', '_blank')">
+                    <div class="resource-icon">🎬</div>
+                    <h3>CodeWithHarry</h3>
+                    <p>Hindi programming tutorials - Complete courses</p>
+                    <span class="resource-tag">YouTube</span>
+                </div>
+                
+                <div class="resource-card" onclick="window.open('https://freecodecamp.org', '_blank')">
+                    <div class="resource-icon">🎯</div>
+                    <h3>freeCodeCamp</h3>
+                    <p>Free certifications and interactive learning</p>
+                    <span class="resource-tag">Certification</span>
+                </div>
+                
+                <div class="resource-card" onclick="window.open('https://geeksforgeeks.org', '_blank')">
+                    <div class="resource-icon">📚</div>
+                    <h3>GeeksforGeeks</h3>
+                    <p>Articles, tutorials, and coding problems</p>
+                    <span class="resource-tag">Reference</span>
+                </div>
+                
+                <div class="resource-card" onclick="window.open('https://github.com', '_blank')">
+                    <div class="resource-icon">🐙</div>
+                    <h3>GitHub</h3>
+                    <p>Version control, open source, portfolio hosting</p>
+                    <span class="resource-tag">Tools</span>
+                </div>
+                
+                <div class="resource-card" onclick="window.open('https://youtube.com/apnacollege', '_blank')">
+                    <div class="resource-icon">🎓</div>
+                    <h3>Apna College</h3>
+                    <p>Placement preparation and coding tutorials</p>
+                    <span class="resource-tag">Placement</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="resources-section">
+            <h2>📺 YouTube Channels (Hindi/English)</h2>
+            <div class="youtube-grid">
+                <div class="youtube-channel">
+                    <h3>CodeWithHarry</h3>
+                    <p>Complete programming tutorials in Hindi</p>
+                </div>
+                <div class="youtube-channel">
+                    <h3>Apna College</h3>
+                    <p>Placement preparation, DSA, Web Development</p>
+                </div>
+                <div class="youtube-channel">
+                    <h3>College Wallah</h3>
+                    <p>Engineering subjects explained simply</p>
+                </div>
+                <div class="youtube-channel">
+                    <h3>Gate Smashers</h3>
+                    <p>Core CS subjects for GATE and interviews</p>
+                </div>
+                <div class="youtube-channel">
+                    <h3>freeCodeCamp</h3>
+                    <p>Full courses in English</p>
+                </div>
+                <div class="youtube-channel">
+                    <h3>Telusko</h3>
+                    <p>Java, Python, and programming concepts</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="resources-section">
+            <h2>📚 Recommended Books</h2>
+            <div class="books-grid">
+                <div class="book-card">
+                    <h3>Introduction to Algorithms</h3>
+                    <p>CLRS - The Bible of Algorithms</p>
+                </div>
+                <div class="book-card">
+                    <h3>Clean Code</h3>
+                    <p>Robert Martin - Writing maintainable code</p>
+                </div>
+                <div class="book-card">
+                    <h3>Operating System Concepts</h3>
+                    <p>Silberschatz - OS fundamentals</p>
+                </div>
+                <div class="book-card">
+                    <h3>Database System Concepts</h3>
+                    <p>Korth - DBMS core concepts</p>
+                </div>
+                <div class="book-card">
+                    <h3>Computer Networks</h3>
+                    <p>Tanenbaum - Networking fundamentals</p>
+                </div>
+                <div class="book-card">
+                    <h3>Head First Design Patterns</h3>
+                    <p>O'Reilly - OOP design patterns</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="resources-section">
+            <h2>💻 Practice Platforms</h2>
+            <div class="practice-grid">
+                <div class="practice-card">
+                    <h3>LeetCode</h3>
+                    <p>4000+ problems, interview questions</p>
+                    <a href="https://leetcode.com" target="_blank">Start Practice →</a>
+                </div>
+                <div class="practice-card">
+                    <h3>CodeChef</h3>
+                    <p>Competitive programming, monthly contests</p>
+                    <a href="https://codechef.com" target="_blank">Start Practice →</a>
+                </div>
+                <div class="practice-card">
+                    <h3>HackerRank</h3>
+                    <p>Skill-based challenges, certifications</p>
+                    <a href="https://hackerrank.com" target="_blank">Start Practice →</a>
+                </div>
+                <div class="practice-card">
+                    <h3>Codeforces</h3>
+                    <p>Advanced competitive programming</p>
+                    <a href="https://codeforces.com" target="_blank">Start Practice →</a>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}Backlog Support & PYQs{% endblock %}
+
+{% block content %}
+<div class="app">
+    <aside class="sidebar">
+        <div class="logo">
+            <h2><span class="highlight">S</span>SLLM</h2>
+            <p>Smart Learning Module</p>
+        </div>
+        <nav class="nav">
+            <a href="{{ url_for('dashboard') }}" class="nav-item {% if request.endpoint == 'dashboard' %}active{% endif %}">📊 My Progress</a>
+            <a href="{{ url_for('guidance') }}" class="nav-item {% if request.endpoint == 'guidance' %}active{% endif %}">📚 Semester Guidance</a>
+            <a href="{{ url_for('timetable') }}" class="nav-item {% if request.endpoint == 'timetable' %}active{% endif %}">📅 Time Table</a>
+            <a href="{{ url_for('competitions') }}" class="nav-item {% if request.endpoint == 'competitions' %}active{% endif %}">🏆 Competitions</a>
+            <a href="{{ url_for('internships') }}" class="nav-item {% if request.endpoint == 'internships' %}active{% endif %}">💼 Internships & Market</a>
+            <a href="{{ url_for('aptitude') }}" class="nav-item {% if request.endpoint == 'aptitude' %}active{% endif %}">🧠 Aptitude Training</a>
+            <a href="{{ url_for('backlogs') }}" class="nav-item {% if request.endpoint == 'backlogs' %}active{% endif %}">📚 Backlog Support</a>
+            <a href="{{ url_for('sports') }}" class="nav-item {% if request.endpoint == 'sports' %}active{% endif %}">🏅 Sports & Careers</a>
+            <a href="{{ url_for('resources') }}" class="nav-item {% if request.endpoint == 'resources' %}active{% endif %}">📖 Resources</a>
+            <a href="{{ url_for('ai_tutor') }}" class="nav-item {% if request.endpoint == 'ai_tutor' %}active{% endif %}">🤖 AI Mentor</a>
+            {% if session.get('role') == 'admin' %}
+            <a href="{{ url_for('admin') }}" class="nav-item {% if request.endpoint == 'admin' %}active{% endif %}">⚙️ Admin</a>
+            {% endif %}
+        </nav>
+        <div class="user-section">
+            <div class="user-info">
+                <div class="avatar">{{ session.get('username', 'U')[0].upper() }}</div>
+                <span>{{ session.get('username', 'User') }}</span>
+            </div>
+            <div class="user-details">
+                Year {{ session.get('year', 1) }} | Sem {{ session.get('semester', 1) }} | {{ session.get('department', 'IT') }}
+            </div>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Log Out</a>
+        </div>
+    </aside>
+    
+    <main class="main">
+        <div class="page-header">
+            <h1>📚 Backlog Support System</h1>
+            <p>Clear your backlogs efficiently using Previous Year Questions (PYQs) and smart time-management.</p>
+        </div>
+        
+        <div class="card" style="margin-bottom: 32px; border-color: rgba(239, 68, 68, 0.3);">
+            <h3 style="margin-bottom: 16px; color: #ef4444;">🛡️ Enter Backlog Subject</h3>
+            <p style="color: #9ca3af; margin-bottom: 24px;">Type the name of the subject you need to clear. Our system will generate a highly optimized study plan integrating it with your current Semester {{ session.get('semester', 1) }} load.</p>
+            
+            <div style="display: flex; gap: 16px; margin-bottom: 24px;">
+                <input type="text" id="subjectInput" placeholder="e.g., Engineering Mathematics 2" style="flex: 1; padding: 16px; background: rgba(0, 0, 0, 0.2); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; color: white; outline: none;">
+                <button class="btn-primary" onclick="generateSupport()" style="width: auto; background: #ef4444;">Analyze Subject & Get PYQs</button>
+            </div>
+        </div>
+        
+        <div id="resultsContainer" style="display: none;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                <div class="card">
+                    <h3 style="color: #8b5cf6;">📑 Important Concepts</h3>
+                    <ul id="conceptsList" style="margin-top: 16px; color: var(--text-secondary); line-height: 2; margin-left: 20px;">
+                        <!-- Injected -->
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3 style="color: #10b981;">📄 Previous Year Questions (PYQs)</h3>
+                    <div id="pyqLinks" style="margin-top: 16px; display: flex; flex-direction: column; gap: 12px;">
+                        <!-- Injected -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card" style="margin-top: 24px; background: rgba(139, 92, 246, 0.1);">
+                <h3 style="color: #c084fc;">⏱️ Time Management Strategy</h3>
+                <p id="strategyText" style="margin-top: 16px; line-height: 1.6; color: var(--text-secondary);">
+                    <!-- Injected -->
+                </p>
+                <div style="margin-top: 20px;">
+                    <button class="btn-outline" onclick="window.location.href='/timetable'">Integrate into Time Table →</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script>
+function generateSupport() {
+    const subj = document.getElementById('subjectInput').value.trim();
+    if (!subj) return;
+    
+    document.getElementById('resultsContainer').style.display = 'block';
+    
+    // Generate intelligent-looking mock data
+    const concepts = [
+        `Module 1: Core Fundamentals of ${subj}`,
+        `Module 3: Most repeated theorems and derivations`,
+        `Module 4: High-weightage numerical problems`,
+        `Module 5: Quick theory rules and definitions`
+    ];
+    
+    const conceptsList = document.getElementById('conceptsList');
+    conceptsList.innerHTML = '';
+    concepts.forEach(c => {
+        const li = document.createElement('li');
+        li.innerText = c;
+        conceptsList.appendChild(li);
+    });
+    
+    const pyqs = document.getElementById('pyqLinks');
+    pyqs.innerHTML = `
+        <a href="#" style="padding: 12px; background: rgba(0,0,0,0.3); border-radius: 8px; color: #10b981; text-decoration: none; border: 1px solid rgba(16, 185, 129, 0.2);">📄 2024 End-Semester Question Paper.pdf</a>
+        <a href="#" style="padding: 12px; background: rgba(0,0,0,0.3); border-radius: 8px; color: #10b981; text-decoration: none; border: 1px solid rgba(16, 185, 129, 0.2);">📄 2023 End-Semester Question Paper.pdf</a>
+        <a href="#" style="padding: 12px; background: rgba(0,0,0,0.3); border-radius: 8px; color: #10b981; text-decoration: none; border: 1px solid rgba(16, 185, 129, 0.2);">📝 Top 50 Repeated Questions Bank.pdf</a>
+    `;
+    
+    const sem = {{ session.get('semester', 1) | int }};
+    document.getElementById('strategyText').innerHTML = `
+        You are currently heavily loaded with Semester ${sem} subjects. <br><br>
+        <strong>Strategy:</strong> DO NOT read the entire textbook for ${subj}. Focus exactly on the PYQs and the top 3 high-weightage modules. Dedicate exactly <strong>45 minutes daily</strong> at the end of your day exclusively for this backlog. Avoid mixing it during your prime current-semester study hours. Remember to prioritize passing marks (focusing on repeated questions) rather than attempting to score 100%.
+    `;
+}
+</script>
+{% endblock %}

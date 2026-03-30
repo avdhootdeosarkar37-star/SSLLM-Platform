@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block title %}Sports & Career Opportunities{% endblock %}
+
+{% block content %}
+<div class="app">
+    <aside class="sidebar">
+        <div class="logo">
+            <h2><span class="highlight">S</span>SLLM</h2>
+            <p>Smart Learning Module</p>
+        </div>
+        <nav class="nav">
+            <a href="{{ url_for('dashboard') }}" class="nav-item {% if request.endpoint == 'dashboard' %}active{% endif %}">📊 My Progress</a>
+            <a href="{{ url_for('guidance') }}" class="nav-item {% if request.endpoint == 'guidance' %}active{% endif %}">📚 Semester Guidance</a>
+            <a href="{{ url_for('timetable') }}" class="nav-item {% if request.endpoint == 'timetable' %}active{% endif %}">📅 Time Table</a>
+            <a href="{{ url_for('competitions') }}" class="nav-item {% if request.endpoint == 'competitions' %}active{% endif %}">🏆 Competitions</a>
+            <a href="{{ url_for('internships') }}" class="nav-item {% if request.endpoint == 'internships' %}active{% endif %}">💼 Internships & Market</a>
+            <a href="{{ url_for('aptitude') }}" class="nav-item {% if request.endpoint == 'aptitude' %}active{% endif %}">🧠 Aptitude Training</a>
+            <a href="{{ url_for('backlogs') }}" class="nav-item {% if request.endpoint == 'backlogs' %}active{% endif %}">📚 Backlog Support</a>
+            <a href="{{ url_for('sports') }}" class="nav-item {% if request.endpoint == 'sports' %}active{% endif %}">🏅 Sports & Careers</a>
+            <a href="{{ url_for('resources') }}" class="nav-item {% if request.endpoint == 'resources' %}active{% endif %}">📖 Resources</a>
+            <a href="{{ url_for('ai_tutor') }}" class="nav-item {% if request.endpoint == 'ai_tutor' %}active{% endif %}">🤖 AI Mentor</a>
+            {% if session.get('role') == 'admin' %}
+            <a href="{{ url_for('admin') }}" class="nav-item {% if request.endpoint == 'admin' %}active{% endif %}">⚙️ Admin</a>
+            {% endif %}
+        </nav>
+        <div class="user-section">
+            <div class="user-info">
+                <div class="avatar">{{ session.get('username', 'U')[0].upper() }}</div>
+                <span>{{ session.get('username', 'User') }}</span>
+            </div>
+            <div class="user-details">
+                Year {{ session.get('year', 1) }} | Sem {{ session.get('semester', 1) }} | {{ session.get('department', 'IT') }}
+            </div>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Log Out</a>
+        </div>
+    </aside>
+    
+    <main class="main">
+        <div class="page-header">
+            <h1>🏅 Athletic & Sports Career Hub</h1>
+            <p>Discover college tournaments, state-level competitions, and corporate jobs offering sports quotas.</p>
+        </div>
+        
+        <div style="display: flex; gap: 24px; margin-bottom: 32px;">
+            <div class="card" style="flex: 1; border-color: rgba(59, 130, 246, 0.3);">
+                <h3 style="margin-bottom: 16px; color: #3b82f6;">🏸 Select Your Discipline</h3>
+                <p style="color: #9ca3af; margin-bottom: 24px;">Click on the sport you excel at, or enter it manually, to find career alternatives and active tournaments matching your profile.</p>
+                
+                <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px;">
+                    <button class="btn-outline sport-btn" onclick="selectSport('Cricket')">Cricket 🏏</button>
+                    <button class="btn-outline sport-btn" onclick="selectSport('Football')">Football ⚽</button>
+                    <button class="btn-outline sport-btn" onclick="selectSport('Basketball')">Basketball 🏀</button>
+                    <button class="btn-outline sport-btn" onclick="selectSport('Athletics')">Athletics 🏃‍♂️</button>
+                    <button class="btn-outline sport-btn" onclick="selectSport('Badminton')">Badminton 🏸</button>
+                </div>
+                
+                <div style="display: flex; gap: 16px;">
+                    <input type="text" id="sportInput" placeholder="Other sport..." style="flex: 1; padding: 12px; background: rgba(0, 0, 0, 0.2); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; color: white; outline: none;">
+                    <button class="btn-primary" onclick="selectSport(document.getElementById('sportInput').value)" style="width: auto; background: #3b82f6;">Search Quotas</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="resultsContainer" style="display: none;">
+            <h2 style="margin-bottom: 16px;">Opportunities in <span id="sportNameDisplay" style="color: #3b82f6;"></span></h2>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                <div class="card">
+                    <h3 style="color: #f59e0b;">🏆 Active Tournaments</h3>
+                    <div id="tournamentsList" style="margin-top: 20px; display: flex; flex-direction: column; gap: 16px;">
+                        <!-- Injected -->
+                    </div>
+                </div>
+                
+                <div class="card" style="background: rgba(16, 185, 129, 0.05); border-color: rgba(16, 185, 129, 0.2);">
+                    <h3 style="color: #10b981;">🏢 Sports Quota Hirings</h3>
+                    <p style="color: var(--text-secondary); margin-top: 8px; font-size: 14px;">The following corporations actively recruit candidates with a verified background in this discipline.</p>
+                    <div id="companiesList" style="margin-top: 20px; display: flex; flex-direction: column; gap: 16px;">
+                        <!-- Injected -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="recommendation" style="border-color: #3b82f6; background: rgba(59, 130, 246, 0.1);">
+                <h4 style="color: #3b82f6;">🤖 AI Mentor Career Advice</h4>
+                <p style="line-height: 1.6;">Maintain a dedicated physical portfolio representing your certificates, medals, and participation levels (State, National, College). Many Top Public Sector Undertakings (PSUs) like ONGC, BPCL, and Indian Railways release direct recruitment postings specifically targeting robust athletes. <br><strong>Action:</strong> Request your college sports director for an official "Certificate of Participation" summarizing your 4-year tenure.</p>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<style>
+.sport-btn { border-color: rgba(255,255,255,0.2) !important; color: white !important; }
+.sport-btn.selected { background: #3b82f6 !important; border-color: #3b82f6 !important; }
+.sport-btn:hover { background: rgba(59, 130, 246, 0.4) !important; border-color: #3b82f6 !important; }
+.list-item { padding: 16px; background: rgba(0,0,0,0.2); border-left: 4px solid #3b82f6; border-radius: 8px; }
+.list-item.green { border-left-color: #10b981; }
+.list-item h4 { margin-bottom: 4px; font-size: 16px; }
+.list-item p { color: #9ca3af; font-size: 14px; }
+</style>
+
+<script>
+function selectSport(sport) {
+    sport = sport.trim();
+    if(!sport) return;
+    
+    // UI selection
+    document.querySelectorAll('.sport-btn').forEach(btn => btn.classList.remove('selected'));
+    const btns = Array.from(document.querySelectorAll('.sport-btn'));
+    const matchingBtn = btns.find(b => b.innerText.toLowerCase().includes(sport.toLowerCase()));
+    if(matchingBtn) matchingBtn.classList.add('selected');
+    else document.getElementById('sportInput').value = sport; // Update input if manually typed
+    
+    // Render Results
+    document.getElementById('resultsContainer').style.display = 'block';
+    document.getElementById('sportNameDisplay').innerText = sport.charAt(0).toUpperCase() + sport.slice(1);
+    
+    // Tournaments mock
+    document.getElementById('tournamentsList').innerHTML = `
+        <div class="list-item">
+            <h4>University Inter-Collegiate ${sport} Championship</h4>
+            <p>Level: College/Zonal | Status: Registrations Open</p>
+        </div>
+        <div class="list-item">
+            <h4>State Open ${sport} League</h4>
+            <p>Level: State/External | Starts in 2 Months</p>
+        </div>
+    `;
+    
+    // Companies mock
+    document.getElementById('companiesList').innerHTML = `
+        <div class="list-item green">
+            <h4>Indian Railways</h4>
+            <p>Direct entry for National/State level representation.</p>
+        </div>
+        <div class="list-item green">
+            <h4>ONGC (Oil and Natural Gas Corp)</h4>
+            <p>Annual sports scholarship & recruitment drive.</p>
+        </div>
+        <div class="list-item green">
+            <h4>Tata Steel</h4>
+            <p>Corporate leagues and specialized athlete hiring.</p>
+        </div>
+    `;
+}
+</script>
+{% endblock %}

@@ -1,0 +1,361 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<style>
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 280px;
+    background: #111115;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 28px 20px;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.logo h2 {
+    font-size: 28px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #8b5cf6, #c084fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.highlight {
+    color: #8b5cf6;
+}
+
+.logo p {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-top: 4px;
+}
+
+.nav {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    color: #9ca3af;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.nav-item:hover, .nav-item.active {
+    background: rgba(139, 92, 246, 0.15);
+    color: #ffffff;
+}
+
+.nav-item.active {
+    background: #8b5cf6;
+    color: white;
+}
+
+.user-section {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    background: #8b5cf6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.user-details {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-bottom: 16px;
+}
+
+.logout-btn {
+    color: #ef4444;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.main {
+    flex: 1;
+    margin-left: 280px;
+    padding: 32px 40px;
+}
+
+.page-header {
+    margin-bottom: 32px;
+}
+
+.page-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: #9ca3af;
+}
+
+.progress-section {
+    background: rgba(25, 25, 35, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 24px;
+    margin-bottom: 32px;
+}
+
+.progress-section h3 {
+    margin-bottom: 16px;
+}
+
+.progress-bar-container {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    height: 12px;
+    overflow: hidden;
+    margin: 16px 0;
+}
+
+.progress-bar-fill {
+    background: linear-gradient(90deg, #8b5cf6, #10b981);
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+    width: 0%;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.card {
+    background: rgba(25, 25, 35, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 24px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.card:hover {
+    border-color: rgba(139, 92, 246, 0.3);
+    transform: translateY(-2px);
+}
+
+.card-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+
+.card p {
+    color: #9ca3af;
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid #8b5cf6;
+    color: #8b5cf6;
+    padding: 8px 16px;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-outline:hover {
+    background: #8b5cf6;
+    color: white;
+}
+
+.recommendation {
+    background: rgba(139, 92, 246, 0.1);
+    border-left: 4px solid #8b5cf6;
+    padding: 20px;
+    border-radius: 16px;
+    margin-top: 24px;
+}
+
+.recommendation h4 {
+    margin-bottom: 12px;
+    color: #8b5cf6;
+}
+</style>
+
+<div class="app">
+    <aside class="sidebar">
+        <div class="logo">
+            <h2><span class="highlight">S</span>SLLM</h2>
+            <p>Smart Learning Module</p>
+        </div>
+        <nav class="nav">
+            <a href="{{ url_for('dashboard') }}" class="nav-item {% if request.endpoint == 'dashboard' %}active{% endif %}">📊 My Progress</a>
+            <a href="{{ url_for('guidance') }}" class="nav-item {% if request.endpoint == 'guidance' %}active{% endif %}">📚 Semester Guidance</a>
+            <a href="{{ url_for('timetable') }}" class="nav-item {% if request.endpoint == 'timetable' %}active{% endif %}">📅 Time Table</a>
+            <a href="{{ url_for('competitions') }}" class="nav-item {% if request.endpoint == 'competitions' %}active{% endif %}">🏆 Competitions</a>
+            <a href="{{ url_for('internships') }}" class="nav-item {% if request.endpoint == 'internships' %}active{% endif %}">💼 Internships & Market</a>
+            <a href="{{ url_for('aptitude') }}" class="nav-item {% if request.endpoint == 'aptitude' %}active{% endif %}">🧠 Aptitude Training</a>
+            <a href="{{ url_for('backlogs') }}" class="nav-item {% if request.endpoint == 'backlogs' %}active{% endif %}">📚 Backlog Support</a>
+            <a href="{{ url_for('sports') }}" class="nav-item {% if request.endpoint == 'sports' %}active{% endif %}">🏅 Sports & Careers</a>
+            <a href="{{ url_for('resources') }}" class="nav-item {% if request.endpoint == 'resources' %}active{% endif %}">📖 Resources</a>
+            <a href="{{ url_for('ai_tutor') }}" class="nav-item {% if request.endpoint == 'ai_tutor' %}active{% endif %}">🤖 AI Mentor</a>
+            {% if session.get('role') == 'admin' %}
+            <a href="{{ url_for('admin') }}" class="nav-item {% if request.endpoint == 'admin' %}active{% endif %}">⚙️ Admin</a>
+            {% endif %}
+        </nav>
+        <div class="user-section">
+            <div class="user-info">
+                <div class="avatar">{{ session.get('username', 'U')[0].upper() }}</div>
+                <span>{{ session.get('username', 'User') }}</span>
+            </div>
+            <div class="user-details">
+                Year {{ session.get('year', 1) }} | Sem {{ session.get('semester', 1) }} | {{ session.get('department', 'IT') }}
+            </div>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Log Out</a>
+        </div>
+    </aside>
+    
+    <main class="main">
+        <div class="page-header">
+            <h1>Welcome, {{ session.get('username', 'Student') }}! 👋</h1>
+            <p>Track your progress and stay on top of your engineering journey</p>
+        </div>
+        
+        <div class="progress-section">
+            <h3>Your Semester {{ session.get('semester', 1) }} Progress</h3>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="progressFill"></div>
+            </div>
+            <p id="progressPercent" style="font-size: 24px; font-weight: 700; margin-top: 8px;">0% Complete</p>
+            <p>Keep going! Complete all tasks to master this semester.</p>
+        </div>
+        
+        <div class="grid">
+            <div class="card" onclick="window.location='/guidance'">
+                <div class="card-icon">📚</div>
+                <h3>Semester Guidance</h3>
+                <p>View complete semester-wise roadmap with subjects and tasks</p>
+                <button class="btn-outline">View Guide →</button>
+            </div>
+            
+            <div class="card" id="codingCard">
+                <div class="card-icon">💻</div>
+                <h3>Coding Practice</h3>
+                <p id="codingProblems">0 problems solved</p>
+                <p>Target: 50 problems this semester</p>
+                <button class="btn-outline" onclick="updateCodingProgress()">Update →</button>
+            </div>
+            
+            <div class="card" onclick="window.location='/resources'">
+                <div class="card-icon">📖</div>
+                <h3>Learning Resources</h3>
+                <p>Curated resources, books, and YouTube channels</p>
+                <button class="btn-outline">Explore →</button>
+            </div>
+        </div>
+        
+        <div class="recommendation">
+            <h4>🤖 AI Mentor Says</h4>
+            <p id="mentorTip">Complete your semester tasks to get personalized guidance!</p>
+        </div>
+    </main>
+</div>
+
+<script>
+let userTasks = {};
+
+async function loadProgress() {
+    try {
+        const response = await fetch('/api/progress');
+        const data = await response.json();
+        const progressFill = document.getElementById('progressFill');
+        const progressPercent = document.getElementById('progressPercent');
+        
+        if (progressFill) {
+            progressFill.style.width = data.overall + '%';
+            progressPercent.innerText = data.overall + '% Complete';
+        }
+        
+        const mentorTip = document.getElementById('mentorTip');
+        if (mentorTip) {
+            if (data.overall < 30) {
+                mentorTip.innerHTML = "📌 You're just getting started! Focus on completing the basics. Check your Semester Guidance for daily tasks.";
+            } else if (data.overall < 70) {
+                mentorTip.innerHTML = "🎯 Great progress! Keep the momentum. Don't forget to practice coding daily and work on mini projects.";
+            } else {
+                mentorTip.innerHTML = "🏆 Amazing! You're almost there. Start preparing for advanced topics and internships.";
+            }
+        }
+    } catch (error) {
+        console.error('Error loading progress:', error);
+    }
+}
+
+async function loadUserTasks() {
+    try {
+        const response = await fetch('/api/get_tasks');
+        const tasks = await response.json();
+        tasks.forEach(task => {
+            userTasks[task.task_id] = task.completed;
+        });
+        loadProgress();
+    } catch (error) {
+        console.error('Error loading tasks:', error);
+    }
+}
+
+function updateCodingProgress() {
+    let current = parseInt(document.getElementById('codingProblems')?.innerText) || 0;
+    current += 5;
+    if (document.getElementById('codingProblems')) {
+        document.getElementById('codingProblems').innerText = current + ' problems solved';
+    }
+    alert('Coding progress updated! +5 problems solved');
+}
+
+// Initialize
+loadUserTasks();
+
+// Make functions global
+window.updateCodingProgress = updateCodingProgress;
+</script>
+{% endblock %}

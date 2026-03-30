@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+
+{% block title %}Aptitude & Interview Prep{% endblock %}
+
+{% block content %}
+<div class="app">
+    <aside class="sidebar">
+        <div class="logo">
+            <h2><span class="highlight">S</span>SLLM</h2>
+            <p>Smart Learning Module</p>
+        </div>
+        <nav class="nav">
+            <a href="{{ url_for('dashboard') }}" class="nav-item {% if request.endpoint == 'dashboard' %}active{% endif %}">📊 My Progress</a>
+            <a href="{{ url_for('guidance') }}" class="nav-item {% if request.endpoint == 'guidance' %}active{% endif %}">📚 Semester Guidance</a>
+            <a href="{{ url_for('timetable') }}" class="nav-item {% if request.endpoint == 'timetable' %}active{% endif %}">📅 Time Table</a>
+            <a href="{{ url_for('competitions') }}" class="nav-item {% if request.endpoint == 'competitions' %}active{% endif %}">🏆 Competitions</a>
+            <a href="{{ url_for('internships') }}" class="nav-item {% if request.endpoint == 'internships' %}active{% endif %}">💼 Internships & Market</a>
+            <a href="{{ url_for('aptitude') }}" class="nav-item {% if request.endpoint == 'aptitude' %}active{% endif %}">🧠 Aptitude Training</a>
+            <a href="{{ url_for('backlogs') }}" class="nav-item {% if request.endpoint == 'backlogs' %}active{% endif %}">📚 Backlog Support</a>
+            <a href="{{ url_for('sports') }}" class="nav-item {% if request.endpoint == 'sports' %}active{% endif %}">🏅 Sports & Careers</a>
+            <a href="{{ url_for('resources') }}" class="nav-item {% if request.endpoint == 'resources' %}active{% endif %}">📖 Resources</a>
+            <a href="{{ url_for('ai_tutor') }}" class="nav-item {% if request.endpoint == 'ai_tutor' %}active{% endif %}">🤖 AI Mentor</a>
+            {% if session.get('role') == 'admin' %}
+            <a href="{{ url_for('admin') }}" class="nav-item {% if request.endpoint == 'admin' %}active{% endif %}">⚙️ Admin</a>
+            {% endif %}
+        </nav>
+        <div class="user-section">
+            <div class="user-info">
+                <div class="avatar">{{ session.get('username', 'U')[0].upper() }}</div>
+                <span>{{ session.get('username', 'User') }}</span>
+            </div>
+            <div class="user-details">
+                Year {{ session.get('year', 1) }} | Sem {{ session.get('semester', 1) }} | {{ session.get('department', 'IT') }}
+            </div>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Log Out</a>
+        </div>
+    </aside>
+    
+    <main class="main">
+        <div class="page-header">
+            <h1>🧠 Aptitude Training & Interview Prep</h1>
+            <p>Access quantitative, logical, and verbal prep modules adapted to your current semester level.</p>
+        </div>
+        
+        {% set sem = session.get('semester', 1)|int %}
+        
+        <div class="card" style="border-left: 4px solid #8b5cf6; padding: 24px;">
+            <h3>Your Adaptive Training Level</h3>
+            <p style="margin-top: 12px; font-size: 16px; color: var(--text-secondary);">
+                Based on your profile, you are currently in <strong>Semester {{ sem }}</strong>. 
+                {% if sem <= 2 %}
+                    Your training module focuses on **Basic Fundamentals** and logical reasoning to build a strong foundation.
+                {% elif sem <= 4 %}
+                    Your training module focuses on **Intermediate Problem Solving** and quantitative aptitude required for early tech internships.
+                {% else %}
+                    Your training module focuses on **Advanced Interview Preparation**, mock tests, and complex algorithmic reasoning for final placements!
+                {% endif %}
+            </p>
+        </div>
+        
+        <h2 style="margin-top: 40px; margin-bottom: 24px;">Training Modules</h2>
+        
+        <div class="grid">
+            <div class="card module-card">
+                <div class="card-icon">🧮</div>
+                <h3>Quantitative Aptitude</h3>
+                <p>Number system, probability, permutation, and complex maths.</p>
+                <button class="btn-outline" onclick="openModule('quant')">Start Practice →</button>
+            </div>
+            
+            <div class="card module-card">
+                <div class="card-icon">🧩</div>
+                <h3>Logical Reasoning</h3>
+                <p>Puzzles, seating arrangements, blood relations, and syllogism.</p>
+                <button class="btn-outline" onclick="openModule('logical')">Start Practice →</button>
+            </div>
+            
+            <div class="card module-card">
+                <div class="card-icon">🗣️</div>
+                <h3>Verbal Ability</h3>
+                <p>Reading comprehension, grammar, and critical reasoning.</p>
+                <button class="btn-outline" onclick="openModule('verbal')">Start Practice →</button>
+            </div>
+        </div>
+
+        {% if sem >= 5 %}
+        <div class="card" style="margin-top: 32px; background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3);">
+            <h3 style="color: #10b981;">🎯 Placement Ready: Mock Interview Hub</h3>
+            <p style="margin-top: 12px; color: var(--text-secondary);">Because you are in Semester {{ sem }}, you have unlocked complete mock interview environments.</p>
+            <div style="margin-top: 24px; display: flex; gap: 16px;">
+                <button class="btn-primary" style="background: #10b981; border: none; padding: 12px 24px; color: white; border-radius: 8px; cursor: pointer;">Start TCS Ninja Mock</button>
+                <button class="btn-primary" style="background: transparent; border: 1px solid #10b981; color: #10b981; padding: 12px 24px; border-radius: 8px; cursor: pointer;">Start Infosys Mock</button>
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Interactive Question Viewer -->
+        <div id="questionContainer" style="display: none; margin-top: 40px; background: rgba(0,0,0,0.3); padding: 32px; border-radius: 24px; border: 1px solid rgba(139, 92, 246, 0.5);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                <h3 id="moduleTitle" style="color: #8b5cf6;">Module Name</h3>
+                <button onclick="closeModule()" style="background: transparent; color: white; border: none; font-size: 20px; cursor: pointer;">✕</button>
+            </div>
+            <div id="questionText" style="font-size: 18px; margin-bottom: 24px;">Question text goes here.</div>
+            <div id="optionsContainer" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                <!-- Options injected by JS -->
+            </div>
+            <div id="explanationContainer" style="display: none; margin-top: 24px; padding: 16px; background: rgba(16, 185, 129, 0.1); border-left: 4px solid #10b981; border-radius: 8px;">
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<style>
+.module-card:hover { border-color: #8b5cf6; transform: translateY(-4px); }
+.option-btn { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 16px; border-radius: 12px; color: white; cursor: pointer; text-align: left; transition: 0.2s; }
+.option-btn:hover { background: rgba(139, 92, 246, 0.2); border-color: #8b5cf6; }
+.option-btn.correct { background: rgba(16, 185, 129, 0.2); border-color: #10b981; }
+.option-btn.wrong { background: rgba(239, 68, 68, 0.2); border-color: #ef4444; }
+</style>
+
+<script>
+// Mock data dynamically serving different difficulties based on semester
+const currentSem = {{ sem | int }};
+let difficulty = currentSem <= 2 ? 'basic' : (currentSem <= 4 ? 'intermediate' : 'advanced');
+
+const questionDB = {
+    'quant': {
+        'basic': { q: 'What is 15% of 80?', options: ['12', '10', '14', '8'], correct: 0, exp: '15/100 * 80 = 12' },
+        'intermediate': { q: 'A train 125 m long passes a man, running at 5 km/hr in the same direction in which the train is going, in 10 seconds. The speed of the train is:', options: ['45 km/hr', '50 km/hr', '54 km/hr', '55 km/hr'], correct: 1, exp: 'Speed of train relative to man = 125/10 m/sec = (25/2) m/sec = 45 km/hr. Train speed = 45 + 5 = 50 km/hr.' },
+        'advanced': { q: 'In how many ways can 7 people be seated around a circular table if 2 particular people must always sit together?', options: ['240', '480', '120', '720'], correct: 0, exp: 'Group the 2 people as 1 entity. Total entities = 6. Can be seated circularly in 5! = 120 ways. The 2 people can swap places in 2! ways. 120 * 2 = 240.' }
+    },
+    'logical': {
+        'basic': { q: 'Find the next number in the series: 2, 4, 8, 16, ?', options: ['24', '32', '36', '20'], correct: 1, exp: 'The pattern is x2. 16 x 2 = 32.' },
+        'intermediate': { q: 'A is B\'s sister. C is B\'s mother. D is C\'s father. E is D\'s mother. Then, how is A related to D?', options: ['Grandfather', 'Grandmother', 'Daughter', 'Granddaughter'], correct: 3, exp: 'A is sister of B, C is mother of B (so C is mother of A), D is father of C. So D is grandfather of A. Therefore A is granddaughter of D.' },
+        'advanced': { q: 'Syllogism: Statements: Some cats are dogs. All dogs are birds. Conclusions: I. Some cats are birds II. All birds are dogs.', options: ['Only I follows', 'Only II follows', 'Both follow', 'Neither follows'], correct: 0, exp: 'Since some cats are dogs and all dogs are birds, the intersection of cats and dogs is within birds. Thus, some cats are birds. II is false.' }
+    },
+    'verbal': {
+        'basic': { q: 'Select the synonym of: ABUNDANT', options: ['Scarce', 'Plentiful', 'Rare', 'Clear'], correct: 1, exp: 'Abundant means existing or available in large quantities; plentiful.' },
+        'intermediate': { q: 'Find the error: "The team of scientists are conducting the experiment."', options: ['No error', 'The team', 'are conducting', 'the experiment'], correct: 2, exp: '"The team" represents a singular collective noun. It should be "is conducting".' },
+        'advanced': { q: 'Complete the sentence: "Despite his ______ efforts, the project remained ______."', options: ['feeble, successful', 'valiant, unfinished', 'sporadic, complete', 'massive, done'], correct: 1, exp: '"Valiant" (brave/determined) contrasts perfectly with "unfinished" to fit the word "Despite".' }
+    }
+};
+
+function openModule(type) {
+    const data = questionDB[type][difficulty];
+    document.getElementById('questionContainer').style.display = 'block';
+    
+    let title = type === 'quant' ? 'Quantitative' : (type === 'logical' ? 'Logical' : 'Verbal');
+    document.getElementById('moduleTitle').innerText = `${title} Practice (Mode: ${difficulty.toUpperCase()})`;
+    document.getElementById('questionText').innerText = data.q;
+    document.getElementById('explanationContainer').style.display = 'none';
+    
+    const optsContainer = document.getElementById('optionsContainer');
+    optsContainer.innerHTML = '';
+    
+    data.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerText = opt;
+        btn.onclick = () => checkAnswer(btn, idx, data.correct, data.exp);
+        optsContainer.appendChild(btn);
+    });
+}
+
+function closeModule() {
+    document.getElementById('questionContainer').style.display = 'none';
+}
+
+function checkAnswer(btn, selectedIdx, correctIdx, exp) {
+    // Disable all options
+    const btns = document.querySelectorAll('.option-btn');
+    btns.forEach((b, i) => {
+        b.onclick = null; // remove event
+        if (i === correctIdx) b.classList.add('correct');
+        else if (i === selectedIdx) b.classList.add('wrong');
+    });
+    
+    const expDiv = document.getElementById('explanationContainer');
+    expDiv.style.display = 'block';
+    expDiv.innerHTML = `<strong>Explanation:</strong> ${exp}`;
+}
+</script>
+{% endblock %}

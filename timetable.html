@@ -1,0 +1,393 @@
+{% extends "base.html" %}
+
+{% block title %}Time Table Generator{% endblock %}
+
+{% block content %}
+<style>
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 280px;
+    background: #111115;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 28px 20px;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.logo h2 {
+    font-size: 28px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #8b5cf6, #c084fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.highlight {
+    color: #8b5cf6;
+}
+
+.logo p {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-top: 4px;
+}
+
+.nav {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    color: #9ca3af;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.nav-item:hover, .nav-item.active {
+    background: rgba(139, 92, 246, 0.15);
+    color: #ffffff;
+}
+
+.nav-item.active {
+    background: #8b5cf6;
+    color: white;
+}
+
+.user-section {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    background: #8b5cf6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.user-details {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-bottom: 16px;
+}
+
+.logout-btn {
+    color: #ef4444;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.main {
+    flex: 1;
+    margin-left: 280px;
+    padding: 32px 40px;
+}
+
+.page-header {
+    margin-bottom: 32px;
+}
+
+.page-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: #9ca3af;
+}
+
+.card {
+    background: rgba(25, 25, 35, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 32px;
+    margin-bottom: 32px;
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #e5e7eb;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    transition: all 0.2s;
+}
+
+.form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: #8b5cf6;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.btn-primary {
+    background: #8b5cf6;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 12px;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    width: 100%;
+}
+
+.btn-primary:hover {
+    background: #7c3aed;
+    transform: translateY(-2px);
+}
+
+.timetable-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.time-slot {
+    display: flex;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 16px;
+    border-left: 4px solid #8b5cf6;
+    overflow: hidden;
+}
+
+.time-slot.break {
+    border-left-color: #10b981;
+    background: rgba(16, 185, 129, 0.05);
+}
+
+.time-slot.college {
+    border-left-color: #f59e0b;
+    background: rgba(245, 158, 11, 0.05);
+}
+
+.time-range {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 16px 24px;
+    font-weight: 600;
+    min-width: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.activity {
+    padding: 16px 24px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+</style>
+
+<div class="app">
+    <aside class="sidebar">
+        <div class="logo">
+            <h2><span class="highlight">S</span>SLLM</h2>
+            <p>Smart Learning Module</p>
+        </div>
+        <nav class="nav">
+            <a href="{{ url_for('dashboard') }}" class="nav-item {% if request.endpoint == 'dashboard' %}active{% endif %}">📊 My Progress</a>
+            <a href="{{ url_for('guidance') }}" class="nav-item {% if request.endpoint == 'guidance' %}active{% endif %}">📚 Semester Guidance</a>
+            <a href="{{ url_for('timetable') }}" class="nav-item {% if request.endpoint == 'timetable' %}active{% endif %}">📅 Time Table</a>
+            <a href="{{ url_for('competitions') }}" class="nav-item {% if request.endpoint == 'competitions' %}active{% endif %}">🏆 Competitions</a>
+            <a href="{{ url_for('internships') }}" class="nav-item {% if request.endpoint == 'internships' %}active{% endif %}">💼 Internships & Market</a>
+            <a href="{{ url_for('aptitude') }}" class="nav-item {% if request.endpoint == 'aptitude' %}active{% endif %}">🧠 Aptitude Training</a>
+            <a href="{{ url_for('backlogs') }}" class="nav-item {% if request.endpoint == 'backlogs' %}active{% endif %}">📚 Backlog Support</a>
+            <a href="{{ url_for('sports') }}" class="nav-item {% if request.endpoint == 'sports' %}active{% endif %}">🏅 Sports & Careers</a>
+            <a href="{{ url_for('resources') }}" class="nav-item {% if request.endpoint == 'resources' %}active{% endif %}">📖 Resources</a>
+            <a href="{{ url_for('ai_tutor') }}" class="nav-item {% if request.endpoint == 'ai_tutor' %}active{% endif %}">🤖 AI Mentor</a>
+            {% if session.get('role') == 'admin' %}
+            <a href="{{ url_for('admin') }}" class="nav-item {% if request.endpoint == 'admin' %}active{% endif %}">⚙️ Admin</a>
+            {% endif %}
+        </nav>
+        <div class="user-section">
+            <div class="user-info">
+                <div class="avatar">{{ session.get('username', 'U')[0].upper() }}</div>
+                <span>{{ session.get('username', 'User') }}</span>
+            </div>
+            <div class="user-details">
+                Year {{ session.get('year', 1) }} | Sem {{ session.get('semester', 1) }} | {{ session.get('department', 'IT') }}
+            </div>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Log Out</a>
+        </div>
+    </aside>
+    
+    <main class="main">
+        <div class="page-header">
+            <h1>📅 Auto Time Table Generator</h1>
+            <p>Intelligently distribute your study time and balance it with college</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 32px;">
+            <div class="card">
+                <h3>Config</h3>
+                <form id="timetableForm" onsubmit="generateTimetable(event)">
+                    <div class="form-group">
+                        <label>Subjects to Study Today</label>
+                        <input type="number" id="numSubjects" min="1" max="10" required placeholder="e.g., 3">
+                    </div>
+                    <div class="form-group">
+                        <label>College Start Time</label>
+                        <input type="time" id="collegeStart" required value="09:00">
+                    </div>
+                    <div class="form-group">
+                        <label>College End Time</label>
+                        <input type="time" id="collegeEnd" required value="16:00">
+                    </div>
+                    <div class="form-group">
+                        <label>Available Study Time (Hours)</label>
+                        <input type="number" id="studyHours" min="1" max="16" step="0.5" required placeholder="e.g., 4" value="4">
+                    </div>
+                    <button type="submit" class="btn-primary">Generate Plan</button>
+                </form>
+            </div>
+            
+            <div class="card">
+                <h3>Your Schedule</h3>
+                <div id="timetableOutput" class="timetable-grid">
+                    <p style="color: #9ca3af; text-align: center; padding: 40px;">Fill the configuration on the left to generate your optimized daily schedule.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+function minutesToTimeStr(minutes) {
+    let h = Math.floor(minutes / 60);
+    let m = Math.floor(minutes % 60);
+    let period = h >= 12 ? 'PM' : 'AM';
+    h = h % 12;
+    if (h === 0) h = 12;
+    return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')} ${period}`;
+}
+
+function parseTimeStr(timeStr) {
+    let parts = timeStr.split(':');
+    return parseInt(parts[0]) * 60 + parseInt(parts[1]);
+}
+
+function generateTimetable(e) {
+    e.preventDefault();
+    
+    const numSubjects = parseInt(document.getElementById('numSubjects').value);
+    const collegeStart = parseTimeStr(document.getElementById('collegeStart').value);
+    const collegeEnd = parseTimeStr(document.getElementById('collegeEnd').value);
+    const studyHoursTotal = parseFloat(document.getElementById('studyHours').value);
+    const studyMinutesTotal = studyHoursTotal * 60;
+    
+    // We allocate 45 mins per subject session followed by 15 mins break
+    let sessionsNeeded = Math.ceil(studyMinutesTotal / 45); 
+    
+    let currentMinute = 8 * 60; // Start day at 8:00 AM
+    let schedule = [];
+    
+    // College block
+    if (collegeStart > currentMinute) {
+        // Morning free time
+        schedule.push({ start: currentMinute, end: collegeStart, activity: "Morning Routine / Free Time", type: 'break' });
+    }
+    
+    schedule.push({ start: collegeStart, end: collegeEnd, activity: "🎓 College classes & activities", type: 'college' });
+    currentMinute = collegeEnd;
+    
+    // Add commute/rest after college (60 mins)
+    schedule.push({ start: currentMinute, end: currentMinute + 60, activity: "Travel & Rest", type: 'break' });
+    currentMinute += 60;
+    
+    let subjectCounter = 1;
+    let sessionCounter = 0;
+    
+    while(sessionCounter < sessionsNeeded) {
+        // Study block
+        let studyDuration = 45; 
+        if ((sessionCounter + 1) === sessionsNeeded && (studyMinutesTotal % 45) !== 0) {
+            studyDuration = studyMinutesTotal % 45; // Last session might be shorter
+        }
+        
+        schedule.push({ 
+            start: currentMinute, 
+            end: currentMinute + studyDuration, 
+            activity: `📚 Study Subject ${subjectCounter}`,
+            type: 'study'
+        });
+        currentMinute += studyDuration;
+        
+        // Break
+        if (sessionCounter < sessionsNeeded - 1) {
+            schedule.push({ start: currentMinute, end: currentMinute + 15, activity: "☕ Break (Refresh mind)", type: 'break' });
+            currentMinute += 15;
+        }
+        
+        subjectCounter++;
+        if (subjectCounter > numSubjects) subjectCounter = 1;
+        sessionCounter++;
+        
+        // Dinner break logic (if around 8-9 PM ~ 1200-1260 mins)
+        if (currentMinute > 1200 && currentMinute < 1260 && schedule[schedule.length-1].activity.indexOf("Dinner") === -1) {
+            schedule.push({ start: currentMinute, end: currentMinute + 45, activity: "🍽️ Dinner & Relaxation", type: 'break' });
+            currentMinute += 45;
+        }
+    }
+    
+    // Render schedule
+    const output = document.getElementById('timetableOutput');
+    output.innerHTML = '';
+    
+    schedule.forEach(slot => {
+        const div = document.createElement('div');
+        div.className = `time-slot ${slot.type}`;
+        div.innerHTML = `
+            <div class="time-range">${minutesToTimeStr(slot.start)} - ${minutesToTimeStr(slot.end)}</div>
+            <div class="activity">${slot.activity}</div>
+        `;
+        output.appendChild(div);
+    });
+}
+</script>
+{% endblock %}

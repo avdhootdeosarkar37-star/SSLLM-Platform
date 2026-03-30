@@ -1,0 +1,475 @@
+{% extends "base.html" %}
+
+{% block title %}Competitions & Extra Curriculars{% endblock %}
+
+{% block content %}
+<style>
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 280px;
+    background: #111115;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 28px 20px;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.logo h2 {
+    font-size: 28px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #8b5cf6, #c084fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.highlight {
+    color: #8b5cf6;
+}
+
+.logo p {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-top: 4px;
+}
+
+.nav {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    color: #9ca3af;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.nav-item:hover, .nav-item.active {
+    background: rgba(139, 92, 246, 0.15);
+    color: #ffffff;
+}
+
+.nav-item.active {
+    background: #8b5cf6;
+    color: white;
+}
+
+.user-section {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    background: #8b5cf6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.user-details {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-bottom: 16px;
+}
+
+.logout-btn {
+    color: #ef4444;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.main {
+    flex: 1;
+    margin-left: 280px;
+    padding: 32px 40px;
+}
+
+.page-header {
+    margin-bottom: 32px;
+}
+
+.page-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: #9ca3af;
+}
+
+.skills-card {
+    background: rgba(25, 25, 35, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 32px;
+    margin-bottom: 32px;
+}
+
+.skills-input-wrapper {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.skills-input-wrapper input {
+    flex: 1;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+}
+
+.skills-input-wrapper input:focus {
+    outline: none;
+    border-color: #8b5cf6;
+}
+
+.btn-primary {
+    background: #8b5cf6;
+    color: white;
+    padding: 12px 32px;
+    border-radius: 12px;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-primary:hover {
+    background: #7c3aed;
+    transform: translateY(-2px);
+}
+
+.tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag {
+    background: rgba(139, 92, 246, 0.2);
+    color: #c084fc;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: 500;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tag-remove {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.tag-remove:hover {
+    color: white;
+}
+
+.competitions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+.competition-card {
+    background: rgba(25, 25, 35, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 24px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.competition-card:hover {
+    border-color: rgba(139, 92, 246, 0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.1);
+}
+
+.card-badge {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge-internal {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+}
+
+.badge-external {
+    background: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+}
+
+.competition-card h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+    padding-right: 80px;
+}
+
+.competition-level {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-bottom: 16px;
+}
+
+.competition-desc {
+    color: #d1d5db;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.req-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 24px;
+}
+
+.req-skill {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+.req-skill.match {
+    background: rgba(139, 92, 246, 0.2);
+    color: #c084fc;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+.btn-apply {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    background: transparent;
+    border: 1px solid #8b5cf6;
+    color: #8b5cf6;
+    padding: 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.btn-apply:hover {
+    background: #8b5cf6;
+    color: white;
+}
+
+</style>
+
+<div class="app">
+    <aside class="sidebar">
+        <div class="logo">
+            <h2><span class="highlight">S</span>SLLM</h2>
+            <p>Smart Learning Module</p>
+        </div>
+        <nav class="nav">
+            <a href="{{ url_for('dashboard') }}" class="nav-item {% if request.endpoint == 'dashboard' %}active{% endif %}">📊 My Progress</a>
+            <a href="{{ url_for('guidance') }}" class="nav-item {% if request.endpoint == 'guidance' %}active{% endif %}">📚 Semester Guidance</a>
+            <a href="{{ url_for('timetable') }}" class="nav-item {% if request.endpoint == 'timetable' %}active{% endif %}">📅 Time Table</a>
+            <a href="{{ url_for('competitions') }}" class="nav-item {% if request.endpoint == 'competitions' %}active{% endif %}">🏆 Competitions</a>
+            <a href="{{ url_for('internships') }}" class="nav-item {% if request.endpoint == 'internships' %}active{% endif %}">💼 Internships & Market</a>
+            <a href="{{ url_for('aptitude') }}" class="nav-item {% if request.endpoint == 'aptitude' %}active{% endif %}">🧠 Aptitude Training</a>
+            <a href="{{ url_for('backlogs') }}" class="nav-item {% if request.endpoint == 'backlogs' %}active{% endif %}">📚 Backlog Support</a>
+            <a href="{{ url_for('sports') }}" class="nav-item {% if request.endpoint == 'sports' %}active{% endif %}">🏅 Sports & Careers</a>
+            <a href="{{ url_for('resources') }}" class="nav-item {% if request.endpoint == 'resources' %}active{% endif %}">📖 Resources</a>
+            <a href="{{ url_for('ai_tutor') }}" class="nav-item {% if request.endpoint == 'ai_tutor' %}active{% endif %}">🤖 AI Mentor</a>
+            {% if session.get('role') == 'admin' %}
+            <a href="{{ url_for('admin') }}" class="nav-item {% if request.endpoint == 'admin' %}active{% endif %}">⚙️ Admin</a>
+            {% endif %}
+        </nav>
+        <div class="user-section">
+            <div class="user-info">
+                <div class="avatar">{{ session.get('username', 'U')[0].upper() }}</div>
+                <span>{{ session.get('username', 'User') }}</span>
+            </div>
+            <div class="user-details">
+                Year {{ session.get('year', 1) }} | Sem {{ session.get('semester', 1) }} | {{ session.get('department', 'IT') }}
+            </div>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Log Out</a>
+        </div>
+    </aside>
+    
+    <main class="main">
+        <div class="page-header">
+            <h1>🏆 AI-Based Extra Curricular & Competitions</h1>
+            <p>We analyze your skills and track relevant external and internal hackathons for you</p>
+        </div>
+        
+        <div class="skills-card">
+            <h3 style="margin-bottom: 16px;">🔍 What are your current skills?</h3>
+            <p style="color: #9ca3af; margin-bottom: 24px;">Enter your technical skills (e.g., HTML, Python, UI/UX). The AI will fetch matching opportunities.</p>
+            
+            <div class="skills-input-wrapper">
+                <input type="text" id="skillInput" placeholder="Add a skill and press Enter or Click Add...">
+                <button class="btn-primary" onclick="addSkill()">Add Skill</button>
+                <button class="btn-primary" style="background: transparent; border: 1px solid #10b981; color: #10b981;" onclick="fetchRecommendations()">Find Matches 🚀</button>
+            </div>
+            
+            <div class="tags-container" id="tagsContainer">
+                <!-- Tags will be dynamically populated -->
+            </div>
+        </div>
+        
+        <h2 style="margin-bottom: 24px;">Recommended For You</h2>
+        <div class="competitions-grid" id="competitionsGrid">
+            <!-- Results injected here -->
+            <p style="color: #9ca3af;">Type in some skills and click 'Find Matches' to see tailored competitions!</p>
+        </div>
+    </main>
+</div>
+
+<script>
+let userSkills = [];
+
+document.getElementById('skillInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        addSkill();
+    }
+});
+
+function addSkill() {
+    const input = document.getElementById('skillInput');
+    const skill = input.value.trim().toLowerCase();
+    
+    if (skill && !userSkills.includes(skill)) {
+        userSkills.push(skill);
+        renderTags();
+        input.value = '';
+    }
+}
+
+function removeSkill(skillToRemove) {
+    userSkills = userSkills.filter(s => s !== skillToRemove);
+    renderTags();
+}
+
+function renderTags() {
+    const container = document.getElementById('tagsContainer');
+    container.innerHTML = '';
+    
+    userSkills.forEach(skill => {
+        const div = document.createElement('div');
+        div.className = 'tag';
+        div.innerHTML = `
+            ${skill}
+            <span class="tag-remove" onclick="removeSkill('${skill}')">×</span>
+        `;
+        container.appendChild(div);
+    });
+}
+
+async function fetchRecommendations() {
+    const grid = document.getElementById('competitionsGrid');
+    
+    if (userSkills.length === 0) {
+        grid.innerHTML = '<p style="color: #9ca3af;">Please add at least one skill to get tailored recommendations.</p>';
+        return;
+    }
+    
+    grid.innerHTML = '<p style="color: #8b5cf6;">AI is analyzing opportunities...</p>';
+    
+    try {
+        const queryParams = new URLSearchParams({
+            skills: userSkills.join(',')
+        });
+        
+        const response = await fetch(`/api/competitions?${queryParams}`);
+        const data = await response.json();
+        
+        renderCompetitions(data);
+    } catch (error) {
+        console.error('Failed to fetch recommendations', error);
+        grid.innerHTML = '<p style="color: #ef4444;">Failed to load recommendations. Please try again later.</p>';
+    }
+}
+
+function renderCompetitions(competitions) {
+    const grid = document.getElementById('competitionsGrid');
+    grid.innerHTML = '';
+    
+    if (competitions.length === 0) {
+        grid.innerHTML = `
+            <div style="grid-column: 1 / -1; text-align: center; padding: 40px; background: rgba(0,0,0,0.2); border-radius: 16px;">
+                <p style="color: #9ca3af; font-size: 18px;">No exact matches found right now.</p>
+                <p style="color: #6b7280; margin-top: 8px;">Try widening your skills or adding fundamentals like 'Python' or 'HTML'!</p>
+            </div>
+        `;
+        return;
+    }
+    
+    competitions.forEach(comp => {
+        const isInternal = comp.type.toLowerCase() === 'internal';
+        const badgeClass = isInternal ? 'badge-internal' : 'badge-external';
+        
+        let skillsHtml = '';
+        comp.required_skills.forEach(req => {
+            const matched = userSkills.some(us => req.includes(us) || us.includes(req));
+            skillsHtml += `<span class="req-skill ${matched ? 'match' : ''}">${req}</span>`;
+        });
+        
+        const div = document.createElement('div');
+        div.className = 'competition-card';
+        div.innerHTML = `
+            <span class="card-badge ${badgeClass}">${comp.type}</span>
+            <h3>${comp.title}</h3>
+            <div class="competition-level">📍 ${comp.level} Level | 🗓️ ${comp.date}</div>
+            <p class="competition-desc">${comp.description}</p>
+            <div style="font-size: 12px; color: #9ca3af; margin-bottom: 8px;">Required Stack:</div>
+            <div class="req-skills">
+                ${skillsHtml}
+            </div>
+            <a href="${comp.url}" class="btn-apply">View Details</a>
+        `;
+        
+        grid.appendChild(div);
+    });
+}
+</script>
+{% endblock %}

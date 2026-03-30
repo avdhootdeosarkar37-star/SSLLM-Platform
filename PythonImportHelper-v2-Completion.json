@@ -1,0 +1,586 @@
+[
+    {
+        "label": "Flask",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "render_template",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "request",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "redirect",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "url_for",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "session",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "jsonify",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "CORS",
+        "importPath": "flask_cors",
+        "description": "flask_cors",
+        "isExtraImport": true,
+        "detail": "flask_cors",
+        "documentation": {}
+    },
+    {
+        "label": "sqlite3",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "sqlite3",
+        "description": "sqlite3",
+        "detail": "sqlite3",
+        "documentation": {}
+    },
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "csv",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "csv",
+        "description": "csv",
+        "detail": "csv",
+        "documentation": {}
+    },
+    {
+        "label": "json",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "json",
+        "description": "json",
+        "detail": "json",
+        "documentation": {}
+    },
+    {
+        "label": "sys",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "sys",
+        "description": "sys",
+        "detail": "sys",
+        "documentation": {}
+    },
+    {
+        "label": "app",
+        "importPath": "app",
+        "description": "app",
+        "isExtraImport": true,
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "get_db",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def get_db():\n    \"\"\"Get database connection\"\"\"\n    conn = sqlite3.connect(DB_PATH)\n    conn.row_factory = sqlite3.Row\n    return conn\ndef init_db():\n    \"\"\"Initialize database tables and create default users\"\"\"\n    conn = get_db()\n    cursor = conn.cursor()\n    # Users table",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "init_db",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def init_db():\n    \"\"\"Initialize database tables and create default users\"\"\"\n    conn = get_db()\n    cursor = conn.cursor()\n    # Users table\n    cursor.execute('''\n        CREATE TABLE IF NOT EXISTS users (\n            id INTEGER PRIMARY KEY AUTOINCREMENT,\n            username TEXT UNIQUE NOT NULL,\n            password TEXT NOT NULL,",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "insert_default_users",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def insert_default_users(cursor):\n    \"\"\"Insert default users if they don't exist\"\"\"\n    # Check and insert rahul_patil\n    cursor.execute('SELECT * FROM users WHERE username = \"rahul_patil\"')\n    if not cursor.fetchone():\n        cursor.execute('''\n            INSERT INTO users (username, password, department, year, semester, role)\n            VALUES (?, ?, ?, ?, ?, ?)\n        ''', ('rahul_patil', 'pass123', 'IT', 1, 1, 'student'))\n        print(\"✓ Created user: rahul_patil\")",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "insert_sample_data",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def insert_sample_data(cursor):\n    \"\"\"Insert sample data for testing\"\"\"\n    # Insert skills\n    skills_data = [\n        ('Python Programming', 'programming', 'IT'),\n        ('JavaScript', 'programming', 'IT'),\n        ('React.js', 'frontend', 'IT'),\n        ('Data Structures', 'algorithms', 'CSE'),\n        ('Machine Learning', 'ai', 'CSE'),\n        ('Business Analytics', 'analytics', 'HR'),",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "index",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def index():\n    if 'user_id' in session:\n        return redirect(url_for('dashboard'))\n    return redirect(url_for('login'))\n@app.route('/login', methods=['GET', 'POST'])\ndef login():\n    if request.method == 'POST':\n        username = request.form['username']\n        password = request.form['password']\n        conn = get_db()",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "login",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def login():\n    if request.method == 'POST':\n        username = request.form['username']\n        password = request.form['password']\n        conn = get_db()\n        user = conn.execute('SELECT * FROM users WHERE username = ? AND password = ?', \n                           (username, password)).fetchone()\n        conn.close()\n        if user:\n            session['user_id'] = user['id']",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "register",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def register():\n    if request.method == 'POST':\n        username = request.form['username']\n        password = request.form['password']\n        department = request.form['department']\n        year = int(request.form.get('year', 1))\n        semester = int(request.form.get('semester', 1))\n        conn = get_db()\n        try:\n            conn.execute('INSERT INTO users (username, password, department, year, semester) VALUES (?, ?, ?, ?, ?)',",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "dashboard",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def dashboard():\n    if 'user_id' not in session:\n        return redirect(url_for('login'))\n    user = {\n        'id': session['user_id'],\n        'username': session['username'],\n        'department': session.get('department', 'IT'),\n        'year': session.get('year', 1),\n        'semester': session.get('semester', 1)\n    }",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "guidance",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def guidance():\n    if 'user_id' not in session:\n        return redirect(url_for('login'))\n    return render_template('guidance.html')\n@app.route('/resources')\ndef resources():\n    if 'user_id' not in session:\n        return redirect(url_for('login'))\n    return render_template('resources.html')\n@app.route('/ai-tutor')",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "resources",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def resources():\n    if 'user_id' not in session:\n        return redirect(url_for('login'))\n    return render_template('resources.html')\n@app.route('/ai-tutor')\ndef ai_tutor():\n    if 'user_id' not in session:\n        return redirect(url_for('login'))\n    return render_template('ai_tutor.html')\n@app.route('/timetable')",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "ai_tutor",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def ai_tutor():\n    if 'user_id' not in session:\n        return redirect(url_for('login'))\n    return render_template('ai_tutor.html')\n@app.route('/timetable')\ndef timetable():\n    if 'user_id' not in session:\n        return redirect(url_for('login'))\n    user = {\n        'id': session['user_id'],",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "timetable",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def timetable():\n    if 'user_id' not in session:\n        return redirect(url_for('login'))\n    user = {\n        'id': session['user_id'],\n        'username': session['username'],\n        'department': session.get('department', 'IT'),\n        'year': session.get('year', 1),\n        'semester': session.get('semester', 1)\n    }",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "competitions",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def competitions():\n    if 'user_id' not in session:\n        return redirect(url_for('login'))\n    user = {\n        'id': session['user_id'],\n        'username': session['username'],\n        'department': session.get('department', 'IT'),\n        'year': session.get('year', 1),\n        'semester': session.get('semester', 1)\n    }",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "internships",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def internships():\n    if 'user_id' not in session:\n        return redirect(url_for('login'))\n    return render_template('internships.html')\n@app.route('/aptitude')\ndef aptitude():\n    if 'user_id' not in session:\n        return redirect(url_for('login'))\n    return render_template('aptitude.html')\n@app.route('/backlogs')",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "aptitude",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def aptitude():\n    if 'user_id' not in session:\n        return redirect(url_for('login'))\n    return render_template('aptitude.html')\n@app.route('/backlogs')\ndef backlogs():\n    if 'user_id' not in session:\n        return redirect(url_for('login'))\n    return render_template('backlogs.html')\n@app.route('/sports')",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "backlogs",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def backlogs():\n    if 'user_id' not in session:\n        return redirect(url_for('login'))\n    return render_template('backlogs.html')\n@app.route('/sports')\ndef sports():\n    if 'user_id' not in session:\n        return redirect(url_for('login'))\n    return render_template('sports.html')\n@app.route('/admin')",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "sports",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def sports():\n    if 'user_id' not in session:\n        return redirect(url_for('login'))\n    return render_template('sports.html')\n@app.route('/admin')\ndef admin():\n    if 'user_id' not in session or session.get('role') != 'admin':\n        return redirect(url_for('dashboard'))\n    conn = get_db()\n    users = conn.execute('SELECT * FROM users WHERE role = \"student\"').fetchall()",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "admin",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def admin():\n    if 'user_id' not in session or session.get('role') != 'admin':\n        return redirect(url_for('dashboard'))\n    conn = get_db()\n    users = conn.execute('SELECT * FROM users WHERE role = \"student\"').fetchall()\n    conn.close()\n    return render_template('admin.html', users=users)\n@app.route('/logout')\ndef logout():\n    session.clear()",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "logout",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def logout():\n    session.clear()\n    return redirect(url_for('login'))\n# API Routes\n@app.route('/api/progress')\ndef get_progress():\n    if 'user_id' not in session:\n        return jsonify({'error': 'Unauthorized'}), 401\n    user_id = session['user_id']\n    completion = get_user_completion(user_id)",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "get_progress",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def get_progress():\n    if 'user_id' not in session:\n        return jsonify({'error': 'Unauthorized'}), 401\n    user_id = session['user_id']\n    completion = get_user_completion(user_id)\n    return jsonify({'overall': completion})\n@app.route('/api/internships')\ndef api_internships():\n    if 'user_id' not in session:\n        return jsonify({'error': 'Unauthorized'}), 401",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "api_internships",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def api_internships():\n    if 'user_id' not in session:\n        return jsonify({'error': 'Unauthorized'}), 401\n    skills_param = request.args.get('skills', '').lower()\n    user_skills = [s.strip() for s in skills_param.split(',') if s.strip()]\n    all_internships = [\n        {\n            \"id\": 1,\n            \"title\": \"Frontend Developer Intern\",\n            \"company\": \"TechNova Solutions\",",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "toggle_task",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def toggle_task(task_id):\n    if 'user_id' not in session:\n        return jsonify({'error': 'Unauthorized'}), 401\n    conn = get_db()\n    existing = conn.execute('SELECT * FROM user_tasks WHERE user_id = ? AND task_id = ?',\n                           (session['user_id'], task_id)).fetchone()\n    if existing:\n        new_status = 0 if existing['completed'] else 1\n        conn.execute('UPDATE user_tasks SET completed = ? WHERE id = ?',\n                    (new_status, existing['id']))",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "get_tasks",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def get_tasks():\n    if 'user_id' not in session:\n        return jsonify({'error': 'Unauthorized'}), 401\n    conn = get_db()\n    tasks = conn.execute('SELECT task_id, completed FROM user_tasks WHERE user_id = ?',\n                        (session['user_id'],)).fetchall()\n    conn.close()\n    return jsonify([{'task_id': t['task_id'], 'completed': bool(t['completed'])} for t in tasks])\n@app.route('/api/competitions')\ndef api_competitions():",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "api_competitions",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def api_competitions():\n    if 'user_id' not in session:\n        return jsonify({'error': 'Unauthorized'}), 401\n    skills_param = request.args.get('skills', '').lower()\n    user_skills = [s.strip() for s in skills_param.split(',') if s.strip()]\n    all_competitions = [\n        {\n            \"id\": 1,\n            \"title\": \"National Web Dev Hackathon\",\n            \"type\": \"External\",",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "chat",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def chat():\n    data = request.json\n    message = data.get('message', '')\n    response = get_ai_response(message, session.get('semester', 1))\n    return jsonify({'response': response})\n@app.route('/api/all_users')\ndef all_users():\n    if 'user_id' not in session or session.get('role') != 'admin':\n        return jsonify({'error': 'Unauthorized'}), 401\n    conn = get_db()",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "all_users",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def all_users():\n    if 'user_id' not in session or session.get('role') != 'admin':\n        return jsonify({'error': 'Unauthorized'}), 401\n    conn = get_db()\n    users = conn.execute('SELECT id, username, department, year, semester FROM users WHERE role = \"student\"').fetchall()\n    conn.close()\n    result = []\n    for user in users:\n        completion = get_user_completion(user['id'])\n        result.append({",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "get_user_completion",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def get_user_completion(user_id):\n    \"\"\"Calculate user completion percentage\"\"\"\n    conn = get_db()\n    tasks = conn.execute('SELECT COUNT(*) as completed FROM user_tasks WHERE user_id = ? AND completed = 1',\n                        (user_id,)).fetchone()\n    conn.close()\n    total_tasks = 30  # Approximate total tasks\n    return min(100, int((tasks['completed'] / total_tasks) * 100)) if total_tasks > 0 else 0\ndef get_ai_response(message, semester=1):\n    \"\"\"Generate AI response based on user message\"\"\"",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "get_ai_response",
+        "kind": 2,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "def get_ai_response(message, semester=1):\n    \"\"\"Generate AI response based on user message\"\"\"\n    msg = message.lower()\n    if 'first year' in msg or '1st year' in msg:\n        return \"🎓 First Year Guide:\\n\\n• Focus on Programming Fundamentals (C/Python)\\n• Master Mathematics and Logical Thinking\\n• Build Communication Skills\\n• Start solving 2 coding problems daily\\n• Create accounts on HackerRank, LeetCode\\n\\nRemember: First year builds your foundation!\"\n    if 'dsa' in msg or 'data structure' in msg:\n        return \"📊 Data Structures & Algorithms Roadmap:\\n\\nPhase 1: Arrays, Strings, Linked Lists\\nPhase 2: Stacks, Queues, Trees, Graphs\\nPhase 3: Dynamic Programming, Advanced Algorithms\\n\\n🎯 Target: 100 problems in Year 1, 300 in Year 2, 500+ by Year 3\\n\\nResources: LeetCode, GeeksforGeeks, CodeWithHarry\"\n    if 'project' in msg:\n        return \"🛠️ Project Building Guide:\\n\\nBeginner: Calculator, To-Do App, Portfolio\\nIntermediate: E-commerce site, Blog platform\\nAdvanced: Full-stack app, AI/ML project\\n\\n💡 Tip: Start small, add features gradually. Quality over quantity!\"\n    if 'placement' in msg or 'job' in msg:",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "app",
+        "kind": 5,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "app = Flask(__name__, \n            template_folder='../frontend/templates',\n            static_folder='../frontend/static')\napp.secret_key = 'ssllm-secret-key-2024-change-in-production'\nCORS(app)\n# Database path - create data directory if it doesn't exist\nDB_DIR = os.path.join(os.path.dirname(__file__), '../data')\nDB_PATH = os.path.join(DB_DIR, 'database.db')\n# Ensure data directory exists\nos.makedirs(DB_DIR, exist_ok=True)",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "app.secret_key",
+        "kind": 5,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "app.secret_key = 'ssllm-secret-key-2024-change-in-production'\nCORS(app)\n# Database path - create data directory if it doesn't exist\nDB_DIR = os.path.join(os.path.dirname(__file__), '../data')\nDB_PATH = os.path.join(DB_DIR, 'database.db')\n# Ensure data directory exists\nos.makedirs(DB_DIR, exist_ok=True)\ndef get_db():\n    \"\"\"Get database connection\"\"\"\n    conn = sqlite3.connect(DB_PATH)",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "DB_DIR",
+        "kind": 5,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "DB_DIR = os.path.join(os.path.dirname(__file__), '../data')\nDB_PATH = os.path.join(DB_DIR, 'database.db')\n# Ensure data directory exists\nos.makedirs(DB_DIR, exist_ok=True)\ndef get_db():\n    \"\"\"Get database connection\"\"\"\n    conn = sqlite3.connect(DB_PATH)\n    conn.row_factory = sqlite3.Row\n    return conn\ndef init_db():",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "DB_PATH",
+        "kind": 5,
+        "importPath": "backend.app",
+        "description": "backend.app",
+        "peekOfCode": "DB_PATH = os.path.join(DB_DIR, 'database.db')\n# Ensure data directory exists\nos.makedirs(DB_DIR, exist_ok=True)\ndef get_db():\n    \"\"\"Get database connection\"\"\"\n    conn = sqlite3.connect(DB_PATH)\n    conn.row_factory = sqlite3.Row\n    return conn\ndef init_db():\n    \"\"\"Initialize database tables and create default users\"\"\"",
+        "detail": "backend.app",
+        "documentation": {}
+    },
+    {
+        "label": "get_connection",
+        "kind": 2,
+        "importPath": "backend.database",
+        "description": "backend.database",
+        "peekOfCode": "def get_connection():\n    \"\"\"Get database connection\"\"\"\n    conn = sqlite3.connect(DB_PATH)\n    conn.row_factory = sqlite3.Row\n    return conn\ndef init_database():\n    \"\"\"Initialize all database tables\"\"\"\n    conn = get_connection()\n    cursor = conn.cursor()\n    # Create all tables",
+        "detail": "backend.database",
+        "documentation": {}
+    },
+    {
+        "label": "init_database",
+        "kind": 2,
+        "importPath": "backend.database",
+        "description": "backend.database",
+        "peekOfCode": "def init_database():\n    \"\"\"Initialize all database tables\"\"\"\n    conn = get_connection()\n    cursor = conn.cursor()\n    # Create all tables\n    cursor.execute('''\n        CREATE TABLE IF NOT EXISTS users (\n            id INTEGER PRIMARY KEY AUTOINCREMENT,\n            username TEXT UNIQUE NOT NULL,\n            password TEXT NOT NULL,",
+        "detail": "backend.database",
+        "documentation": {}
+    },
+    {
+        "label": "get_user",
+        "kind": 2,
+        "importPath": "backend.database",
+        "description": "backend.database",
+        "peekOfCode": "def get_user(user_id):\n    \"\"\"Get user by ID\"\"\"\n    conn = get_connection()\n    user = conn.execute('SELECT * FROM users WHERE id = ?', (user_id,)).fetchone()\n    conn.close()\n    return user\ndef get_all_students():\n    \"\"\"Get all student users\"\"\"\n    conn = get_connection()\n    students = conn.execute('SELECT * FROM users WHERE role = \"student\"').fetchall()",
+        "detail": "backend.database",
+        "documentation": {}
+    },
+    {
+        "label": "get_all_students",
+        "kind": 2,
+        "importPath": "backend.database",
+        "description": "backend.database",
+        "peekOfCode": "def get_all_students():\n    \"\"\"Get all student users\"\"\"\n    conn = get_connection()\n    students = conn.execute('SELECT * FROM users WHERE role = \"student\"').fetchall()\n    conn.close()\n    return students\nif __name__ == '__main__':\n    init_database()",
+        "detail": "backend.database",
+        "documentation": {}
+    },
+    {
+        "label": "DB_PATH",
+        "kind": 5,
+        "importPath": "backend.database",
+        "description": "backend.database",
+        "peekOfCode": "DB_PATH = os.path.join(os.path.dirname(__file__), '../data/database.db')\ndef get_connection():\n    \"\"\"Get database connection\"\"\"\n    conn = sqlite3.connect(DB_PATH)\n    conn.row_factory = sqlite3.Row\n    return conn\ndef init_database():\n    \"\"\"Initialize all database tables\"\"\"\n    conn = get_connection()\n    cursor = conn.cursor()",
+        "detail": "backend.database",
+        "documentation": {}
+    },
+    {
+        "label": "export_users",
+        "kind": 2,
+        "importPath": "backend.export_csvs",
+        "description": "backend.export_csvs",
+        "peekOfCode": "def export_users():\n    conn = sqlite3.connect(DB_PATH)\n    conn.row_factory = sqlite3.Row\n    users = conn.execute(\"SELECT * FROM users\").fetchall()\n    with open(os.path.join(EXPORT_DIR, '1_users.csv'), 'w', newline='', encoding='utf-8') as f:\n        writer = csv.writer(f)\n        writer.writerow(['Name', 'Email', 'Department', 'Semester', 'Skills', 'Interests'])\n        for u in users:\n            # We don't have email/skills/interests in DB natively, so generating them\n            name = u['username']",
+        "detail": "backend.export_csvs",
+        "documentation": {}
+    },
+    {
+        "label": "export_timetable",
+        "kind": 2,
+        "importPath": "backend.export_csvs",
+        "description": "backend.export_csvs",
+        "peekOfCode": "def export_timetable():\n    with open(os.path.join(EXPORT_DIR, '2_timetable.csv'), 'w', newline='', encoding='utf-8') as f:\n        writer = csv.writer(f)\n        writer.writerow(['Email', 'Subjects', 'College_timing', 'Study_hours'])\n        writer.writerow(['rahul_patil@student.ssllm.in', 'DSA, Python, OS', '10:00 AM - 4:00 PM', '4'])\n        writer.writerow(['priya_sharma@student.ssllm.in', 'AI, Machine Learning', '09:00 AM - 2:00 PM', '5'])\n# 3. Internships\ndef export_internships():\n    all_internships = [\n        {\"title\": \"Frontend Developer Intern\", \"company\": \"TechNova Solutions\", \"location\": \"Remote\", \"stipend\": \"15,000/month\", \"required_skills\": \"html, css, javascript, react\", \"url\": \"#\"},",
+        "detail": "backend.export_csvs",
+        "documentation": {}
+    },
+    {
+        "label": "export_internships",
+        "kind": 2,
+        "importPath": "backend.export_csvs",
+        "description": "backend.export_csvs",
+        "peekOfCode": "def export_internships():\n    all_internships = [\n        {\"title\": \"Frontend Developer Intern\", \"company\": \"TechNova Solutions\", \"location\": \"Remote\", \"stipend\": \"15,000/month\", \"required_skills\": \"html, css, javascript, react\", \"url\": \"#\"},\n        {\"title\": \"Data Science Trainee\", \"company\": \"DataCorp Analytics\", \"location\": \"Bangalore\", \"stipend\": \"20,000/month\", \"required_skills\": \"python, machine learning, data science, sql\", \"url\": \"#\"},\n        {\"title\": \"UI/UX Design Intern\", \"company\": \"Creative Minds Studio\", \"location\": \"Mumbai\", \"stipend\": \"12,000/month\", \"required_skills\": \"figma, ui/ux, wireframing, css, html\", \"url\": \"#\"},\n        {\"title\": \"Backend Engineering Intern\", \"company\": \"CloudSys\", \"location\": \"Pune\", \"stipend\": \"18,000/month\", \"required_skills\": \"node.js, python, java, sql, api\", \"url\": \"#\"},\n        {\"title\": \"HR Analytics Intern\", \"company\": \"PeopleTech HR\", \"location\": \"Delhi\", \"stipend\": \"10,000/month\", \"required_skills\": \"hr, analytics, business, excel\", \"url\": \"#\"}\n    ]\n    with open(os.path.join(EXPORT_DIR, '3_internships.csv'), 'w', newline='', encoding='utf-8') as f:\n        writer = csv.writer(f)",
+        "detail": "backend.export_csvs",
+        "documentation": {}
+    },
+    {
+        "label": "export_competitions",
+        "kind": 2,
+        "importPath": "backend.export_csvs",
+        "description": "backend.export_csvs",
+        "peekOfCode": "def export_competitions():\n    all_competitions = [\n        {\"title\": \"National Web Dev Hackathon\", \"type\": \"External\", \"level\": \"National\", \"required_skills\": \"html, css, javascript, react, js\", \"url\": \"#\"},\n        {\"title\": \"College CodeFest\", \"type\": \"Internal\", \"level\": \"College\", \"required_skills\": \"python, c, c++, java, dsa\", \"url\": \"#\"},\n        {\"title\": \"AI Innovation Challenge\", \"type\": \"External\", \"level\": \"Global\", \"required_skills\": \"python, machine learning, ai, data science\", \"url\": \"#\"},\n    ]\n    with open(os.path.join(EXPORT_DIR, '4_competitions.csv'), 'w', newline='', encoding='utf-8') as f:\n        writer = csv.writer(f)\n        writer.writerow(['Competition_name', 'Type', 'Required_skills', 'College_platform', 'Link'])\n        for c in all_competitions:",
+        "detail": "backend.export_csvs",
+        "documentation": {}
+    },
+    {
+        "label": "export_aptitude",
+        "kind": 2,
+        "importPath": "backend.export_csvs",
+        "description": "backend.export_csvs",
+        "peekOfCode": "def export_aptitude():\n    with open(os.path.join(EXPORT_DIR, '5_aptitude.csv'), 'w', newline='', encoding='utf-8') as f:\n        writer = csv.writer(f)\n        writer.writerow(['Level', 'Questions_links'])\n        writer.writerow(['Beginner', 'https://example.com/aptitude/basic'])\n        writer.writerow(['Intermediate', 'https://example.com/aptitude/medium'])\n        writer.writerow(['Advanced', 'https://example.com/aptitude/hard'])\n# 6. Backlog\ndef export_backlogs():\n    with open(os.path.join(EXPORT_DIR, '6_backlogs.csv'), 'w', newline='', encoding='utf-8') as f:",
+        "detail": "backend.export_csvs",
+        "documentation": {}
+    },
+    {
+        "label": "export_backlogs",
+        "kind": 2,
+        "importPath": "backend.export_csvs",
+        "description": "backend.export_csvs",
+        "peekOfCode": "def export_backlogs():\n    with open(os.path.join(EXPORT_DIR, '6_backlogs.csv'), 'w', newline='', encoding='utf-8') as f:\n        writer = csv.writer(f)\n        writer.writerow(['Subject', 'PYQ_links', 'Important_topics'])\n        writer.writerow(['Engineering Mathematics', 'https://example.com/math-pyq', 'Calculus, Matrices, Differential Equations'])\n        writer.writerow(['Data Structures', 'https://example.com/dsa-pyq', 'Trees, Graphs, DP'])\n        writer.writerow(['Operating Systems', 'https://example.com/os-pyq', 'Deadlocks, Process Scheduling'])\n# 7. Sports\ndef export_sports():\n    with open(os.path.join(EXPORT_DIR, '7_sports.csv'), 'w', newline='', encoding='utf-8') as f:",
+        "detail": "backend.export_csvs",
+        "documentation": {}
+    },
+    {
+        "label": "export_sports",
+        "kind": 2,
+        "importPath": "backend.export_csvs",
+        "description": "backend.export_csvs",
+        "peekOfCode": "def export_sports():\n    with open(os.path.join(EXPORT_DIR, '7_sports.csv'), 'w', newline='', encoding='utf-8') as f:\n        writer = csv.writer(f)\n        writer.writerow(['Sport_name', 'Competition', 'Location', 'Company'])\n        writer.writerow(['Cricket', 'State Level Championship', 'Mumbai', 'Western Railways (Sports Quota)'])\n        writer.writerow(['Badminton', 'Inter-University Games', 'Pune', 'TATA Steel (Sports Quota)'])\n        writer.writerow(['Football', 'National Games', 'Goa', 'ONGC (Sports Quota)'])\nif __name__ == '__main__':\n    export_users()\n    export_timetable()",
+        "detail": "backend.export_csvs",
+        "documentation": {}
+    },
+    {
+        "label": "BASE_DIR",
+        "kind": 5,
+        "importPath": "backend.export_csvs",
+        "description": "backend.export_csvs",
+        "peekOfCode": "BASE_DIR = os.path.dirname(os.path.abspath(__file__))\nDB_PATH = os.path.join(BASE_DIR, '../data/database.db')\nEXPORT_DIR = os.path.join(BASE_DIR, '../data/n8n_exports')\nos.makedirs(EXPORT_DIR, exist_ok=True)\n# 1. Users Registration Data\ndef export_users():\n    conn = sqlite3.connect(DB_PATH)\n    conn.row_factory = sqlite3.Row\n    users = conn.execute(\"SELECT * FROM users\").fetchall()\n    with open(os.path.join(EXPORT_DIR, '1_users.csv'), 'w', newline='', encoding='utf-8') as f:",
+        "detail": "backend.export_csvs",
+        "documentation": {}
+    },
+    {
+        "label": "DB_PATH",
+        "kind": 5,
+        "importPath": "backend.export_csvs",
+        "description": "backend.export_csvs",
+        "peekOfCode": "DB_PATH = os.path.join(BASE_DIR, '../data/database.db')\nEXPORT_DIR = os.path.join(BASE_DIR, '../data/n8n_exports')\nos.makedirs(EXPORT_DIR, exist_ok=True)\n# 1. Users Registration Data\ndef export_users():\n    conn = sqlite3.connect(DB_PATH)\n    conn.row_factory = sqlite3.Row\n    users = conn.execute(\"SELECT * FROM users\").fetchall()\n    with open(os.path.join(EXPORT_DIR, '1_users.csv'), 'w', newline='', encoding='utf-8') as f:\n        writer = csv.writer(f)",
+        "detail": "backend.export_csvs",
+        "documentation": {}
+    },
+    {
+        "label": "EXPORT_DIR",
+        "kind": 5,
+        "importPath": "backend.export_csvs",
+        "description": "backend.export_csvs",
+        "peekOfCode": "EXPORT_DIR = os.path.join(BASE_DIR, '../data/n8n_exports')\nos.makedirs(EXPORT_DIR, exist_ok=True)\n# 1. Users Registration Data\ndef export_users():\n    conn = sqlite3.connect(DB_PATH)\n    conn.row_factory = sqlite3.Row\n    users = conn.execute(\"SELECT * FROM users\").fetchall()\n    with open(os.path.join(EXPORT_DIR, '1_users.csv'), 'w', newline='', encoding='utf-8') as f:\n        writer = csv.writer(f)\n        writer.writerow(['Name', 'Email', 'Department', 'Semester', 'Skills', 'Interests'])",
+        "detail": "backend.export_csvs",
+        "documentation": {}
+    },
+    {
+        "label": "Config",
+        "kind": 6,
+        "importPath": "config.config",
+        "description": "config.config",
+        "peekOfCode": "class Config:\n    \"\"\"Base configuration\"\"\"\n    SECRET_KEY = os.environ.get('SECRET_KEY', 'ssllm-secret-key-2024')\n    DEBUG = True\nclass DevelopmentConfig(Config):\n    \"\"\"Development configuration\"\"\"\n    DEBUG = True\nclass ProductionConfig(Config):\n    \"\"\"Production configuration\"\"\"\n    DEBUG = False",
+        "detail": "config.config",
+        "documentation": {}
+    },
+    {
+        "label": "DevelopmentConfig",
+        "kind": 6,
+        "importPath": "config.config",
+        "description": "config.config",
+        "peekOfCode": "class DevelopmentConfig(Config):\n    \"\"\"Development configuration\"\"\"\n    DEBUG = True\nclass ProductionConfig(Config):\n    \"\"\"Production configuration\"\"\"\n    DEBUG = False\n    SECRET_KEY = os.environ.get('SECRET_KEY')\nconfig = {\n    'development': DevelopmentConfig,\n    'production': ProductionConfig,",
+        "detail": "config.config",
+        "documentation": {}
+    },
+    {
+        "label": "ProductionConfig",
+        "kind": 6,
+        "importPath": "config.config",
+        "description": "config.config",
+        "peekOfCode": "class ProductionConfig(Config):\n    \"\"\"Production configuration\"\"\"\n    DEBUG = False\n    SECRET_KEY = os.environ.get('SECRET_KEY')\nconfig = {\n    'development': DevelopmentConfig,\n    'production': ProductionConfig,\n    'default': DevelopmentConfig\n}",
+        "detail": "config.config",
+        "documentation": {}
+    },
+    {
+        "label": "config",
+        "kind": 5,
+        "importPath": "config.config",
+        "description": "config.config",
+        "peekOfCode": "config = {\n    'development': DevelopmentConfig,\n    'production': ProductionConfig,\n    'default': DevelopmentConfig\n}",
+        "detail": "config.config",
+        "documentation": {}
+    }
+]

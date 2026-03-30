@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-header">
+        <h1><span class="highlight">S</span>SLLM</h1>
+        <p>Smart Learning Module - Engineering Guidance</p>
+    </div>
+    
+    {% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+    
+    <form method="POST" action="{{ url_for('login') }}" class="auth-form">
+        <h2>Welcome Back</h2>
+        
+        <div class="input-group">
+            <label>Username</label>
+            <input type="text" name="username" required placeholder="Enter your username">
+        </div>
+        
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" name="password" required placeholder="Enter your password">
+        </div>
+        
+        <button type="submit" class="btn btn-primary full-width">Login</button>
+        
+        <p class="auth-switch">
+            Don't have an account? <a href="{{ url_for('register') }}">Sign Up</a>
+        </p>
+        
+        <div class="demo-credentials">
+            <p>Demo Credentials:</p>
+            <p>Student: rahul_patil / pass123</p>
+            <p>Admin: admin / admin123</p>
+        </div>
+    </form>
+</div>
+{% endblock %}
